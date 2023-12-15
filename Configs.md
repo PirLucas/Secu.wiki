@@ -4,7 +4,7 @@
 
 ```
 !
-! Last configuration change at 19:40:43 UTC Fri Dec 15 2023
+! Last configuration change at 20:02:15 UTC Fri Dec 15 2023
 !
 version 15.2
 service timestamps debug datetime msec
@@ -105,7 +105,7 @@ interface GigabitEthernet3/3
  negotiation auto
 !
 interface Vlan20
- ip address 10.0.20.1 255.255.255.0
+ ip address 10.0.20.253 255.255.255.0
 !
 ip default-gateway 10.0.20.254
 ip forward-protocol nd
@@ -157,6 +157,7 @@ line vty 0 4
 !
 !
 end
+
 ```
 </details>
 
