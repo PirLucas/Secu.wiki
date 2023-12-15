@@ -1,9 +1,9 @@
 Serveur OpenVPN
-port : 1194
-Subnet VPN : 10.0.58.0/24
-1 utilisateur :
-username : openvpn_user1
-mot de passe : openvpn
+- port : 1194
+- Subnet VPN : 10.0.58.0/24
+- 1 utilisateur :
+   - username : openvpn_user1
+   - mot de passe : openvpn
 
 Règles firewall (FW-02) :
 1. Allow OpenVPN
