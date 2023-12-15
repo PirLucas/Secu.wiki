@@ -167,7 +167,7 @@ end
 
 ```
 !
-! Last configuration change at 19:52:17 UTC Fri Dec 15 2023
+! Last configuration change at 20:02:15 UTC Fri Dec 15 2023
 !
 version 15.2
 service timestamps debug datetime msec
@@ -175,7 +175,7 @@ service timestamps log datetime msec
 no service password-encryption
 service compress-config
 !
-hostname SW-03
+hostname SW-02
 !
 boot-start-marker
 boot-end-marker
@@ -219,18 +219,16 @@ interface GigabitEthernet0/0
  negotiation auto
 !
 interface GigabitEthernet0/1
- switchport access vlan 30
+ switchport access vlan 20
  switchport mode access
  negotiation auto
 !
 interface GigabitEthernet0/2
- switchport access vlan 30
+ switchport access vlan 20
  switchport mode access
  negotiation auto
 !
 interface GigabitEthernet0/3
- switchport access vlan 30
- switchport mode access
  negotiation auto
 !
 interface GigabitEthernet1/0
@@ -259,7 +257,7 @@ interface GigabitEthernet2/3
 !
 interface GigabitEthernet3/0
  negotiation auto
-!
+!         
 interface GigabitEthernet3/1
  negotiation auto
 !
@@ -269,10 +267,10 @@ interface GigabitEthernet3/2
 interface GigabitEthernet3/3
  negotiation auto
 !
-interface Vlan30
- ip address 10.0.30.1 255.255.255.0
+interface Vlan20
+ ip address 10.0.20.253 255.255.255.0
 !
-ip default-gateway 10.0.30.254
+ip default-gateway 10.0.20.254
 ip forward-protocol nd
 !
 ip http server
@@ -280,9 +278,9 @@ ip http server
 ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
 ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
 !
+!
+!
 !         
-!
-!
 !
 !
 control-plane
