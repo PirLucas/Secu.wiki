@@ -15,10 +15,12 @@ De plus, si l'un des services fait tomber la machine, tous les services sont arr
 
 Les sous-réseau ayant le plus de droits dans le réseau sont les vlans 20 et 30, le secrétariat et les médecins. Cependant le système n'est pas en mesure de se détecter une utilisation légitime d'une utilisation frauduleuse de ces droits. Si un hacker parvenait à infiltrer physiquement ces réseaux, il serait en mesure d'accéder à un grand nombre de services et donc pourrait causer beaucoup de dégâts. Cette faiblesse ne peut être corrigée que d'un point de vue applicatif.
 
-exemple:
+exemples:
 
-Un intru pourrait brancher une machine dans le réseau 20 et la faire agir en tant que DHCP, il est alors en mesure d'effectuer du dhcp snooping.
+-Un intru pourrait brancher une machine dans le réseau 20 et la faire agir en tant que DHCP, il est alors en mesure d'effectuer du dhcp snooping.
 Il faudrait donc idéalement faire en sorte que le réseau n'autorise aucun autre DHCP offer venant d'ailleurs que l'AD
+
+-Il pourrait attaquer les switch en faisant du MAC flooding. Il faudrait donc configurer les switchs pour n'autoriser qu'un certain nombre d'adresse mac par interface
 
 ## 3. Facteur humain:
 
