@@ -72,18 +72,11 @@
 		<wan>
 			<enable></enable>
 			<if>em0</if>
-			<mtu></mtu>
-			<ipaddr>dhcp</ipaddr>
-			<ipaddrv6>dhcp6</ipaddrv6>
-			<subnet></subnet>
-			<gateway></gateway>
-			<blockpriv></blockpriv>
 			<blockbogons></blockbogons>
-			<dhcphostname></dhcphostname>
-			<media></media>
-			<mediaopt></mediaopt>
-			<dhcp6-duid></dhcp6-duid>
-			<dhcp6-ia-pd-len>0</dhcp6-ia-pd-len>
+			<descr><![CDATA[WAN]]></descr>
+			<spoofmac></spoofmac>
+			<ipaddr>10.0.11.253</ipaddr>
+			<subnet>30</subnet>
 		</wan>
 		<lan>
 			<enable></enable>
@@ -100,7 +93,7 @@
 			<gatewayv6></gatewayv6>
 		</lan>
 		<opt1>
-			<descr><![CDATA[medecins_secretaires]]></descr>
+			<descr><![CDATA[em4_medecins_secretaires]]></descr>
 			<if>em4</if>
 			<enable></enable>
 			<spoofmac></spoofmac>
@@ -146,6 +139,38 @@
 		</outbound>
 	</nat>
 	<filter>
+		<rule>
+			<id></id>
+			<tracker>1702693861</tracker>
+			<type>pass</type>
+			<interface>wan</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tag></tag>
+			<tagged></tagged>
+			<max></max>
+			<max-src-nodes></max-src-nodes>
+			<max-src-conn></max-src-conn>
+			<max-src-states></max-src-states>
+			<statetimeout></statetimeout>
+			<statetype><![CDATA[keep state]]></statetype>
+			<os></os>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<any></any>
+			</destination>
+			<disabled></disabled>
+			<descr></descr>
+			<created>
+				<time>1702693861</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</created>
+			<updated>
+				<time>1702695187</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</updated>
+		</rule>
 		<rule>
 			<id></id>
 			<tracker>1702684090</tracker>
@@ -236,9 +261,41 @@
 				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 			</created>
 		</rule>
+		<rule>
+			<id></id>
+			<tracker>1702695538</tracker>
+			<type>pass</type>
+			<interface>opt1</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tag></tag>
+			<tagged></tagged>
+			<max></max>
+			<max-src-nodes></max-src-nodes>
+			<max-src-conn></max-src-conn>
+			<max-src-states></max-src-states>
+			<statetimeout></statetimeout>
+			<statetype><![CDATA[keep state]]></statetype>
+			<os></os>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<any></any>
+			</destination>
+			<descr></descr>
+			<updated>
+				<time>1702695538</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</updated>
+			<created>
+				<time>1702695538</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</created>
+		</rule>
 		<separator>
 			<openvpn></openvpn>
 			<wan></wan>
+			<opt1></opt1>
 		</separator>
 	</filter>
 	<shaper></shaper>
@@ -432,8 +489,8 @@
 	<vlans></vlans>
 	<qinqs></qinqs>
 	<revision>
-		<time>1702687870</time>
-		<description><![CDATA[admin@10.0.10.10 (Local Database): Saved CRL CRL OpenVPN]]></description>
+		<time>1702696421</time>
+		<description><![CDATA[admin@10.0.10.10 (Local Database): Gateway settings changed]]></description>
 		<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 	</revision>
 	<gateways>
@@ -444,6 +501,15 @@
 			<weight>1</weight>
 			<ipprotocol>inet</ipprotocol>
 			<descr><![CDATA[vers les m&eacute;decins et secr&eacute;taires]]></descr>
+			<gw_down_kill_states></gw_down_kill_states>
+		</gateway_item>
+		<gateway_item>
+			<interface>wan</interface>
+			<gateway>10.0.11.254</gateway>
+			<name>FW_01</name>
+			<weight>1</weight>
+			<ipprotocol>inet</ipprotocol>
+			<descr><![CDATA[vers le fw coll&eacute; &agrave; internet]]></descr>
 			<gw_down_kill_states></gw_down_kill_states>
 		</gateway_item>
 	</gateways>
