@@ -72,7 +72,6 @@
 		<wan>
 			<enable></enable>
 			<if>em0</if>
-			<blockbogons></blockbogons>
 			<descr><![CDATA[WAN]]></descr>
 			<spoofmac></spoofmac>
 			<ipaddr>10.0.11.253</ipaddr>
@@ -101,7 +100,8 @@
 			<subnet>30</subnet>
 		</opt1>
 	</interfaces>
-	<staticroutes></staticroutes>
+	<staticroutes>
+	</staticroutes>
 	<dhcpd>
 		<lan>
 			<range>
@@ -489,8 +489,8 @@
 	<vlans></vlans>
 	<qinqs></qinqs>
 	<revision>
-		<time>1702696421</time>
-		<description><![CDATA[admin@10.0.10.10 (Local Database): Gateway settings changed]]></description>
+		<time>1702734721</time>
+		<description><![CDATA[admin@10.0.10.10 (Local Database): Interfaces settings changed]]></description>
 		<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 	</revision>
 	<gateways>
@@ -568,7 +568,8 @@
 		</package>
 		<vpn_openvpn_export></vpn_openvpn_export>
 	</installedpackages>
-	<ppps></ppps>
+	<ppps>
+	</ppps>
 	<crl>
 		<refid>657cf47e8104d</refid>
 		<descr><![CDATA[CRL OpenVPN]]></descr>
