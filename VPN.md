@@ -5,6 +5,8 @@ Serveur OpenVPN
    - username : openvpn_user1
    - mot de passe : openvpn
 
+Pour se connecter depuis le client : `openvpn --config /home/openvpn/config.ovpn`
+
 Règles firewall (FW-02) :
 1. Allow OpenVPN
      - Action : pass
