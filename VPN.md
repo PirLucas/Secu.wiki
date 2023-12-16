@@ -1,29 +1,30 @@
-Serveur OpenVPN
+# Serveur OpenVPN
+## Services utilisé :
+Nous avons choisi [OpenVPN](https://openvpn.net/) pour le serveur VPN pour plusieurs raisons :
+
+Pour commencer, d'utiliser un des firewalls comme serveur VPN, car les firewalls pfSense permettent d'avoir plusieurs rôles qui serviront pour ce service :
+- Serveur VPN,
+- Certificat d'autorité,
+- Gestion d'utilisateurs,
+- Certificat Revocation List
+
+Les firewalls pfSense permettent nativement de créer facilement un serveur OpenVPN, un certificat d'authorité et de lier ces 2 services. 
+Ensuite, on créé un utilisateur et un certificat sous l'autorité précédemment créée et il est maintenant possible de se connecter avec un VPN. De plus, un package (*installable*) est disponible pour exporter une config `.ovpn` afin de se connecter directement une fois le VPN configuré.
+
+
+## Chiffrement :
+Le serveur utilise TLS pour chiffré ses conversations avec ses clients, les certificats sont autosignés grâce au certificat d'autorité avec les paramètres suivant :
+- Type de clé : RSA
+- Taille de clé : 4096 bits
+- Algorithme : SHA512
+- Durée de validité : 365 jours
+
+## Configuration :
 - port : 1194
 - Subnet VPN : 10.0.58.0/24
 - 1 utilisateur :
    - username : openvpn_user1
    - mot de passe : openvpn
-
-Pour se connecter depuis le client : `openvpn --config /home/openvpn/config.ovpn`
-On se connecte via la em0 sur le FW01 pour simuler une connexion vers internet, on doit enlever la règle anti spoofing, car le client a aussi une ip privé obtenue avec la nat. Donc actuellement on peut pas faire fonctionner les 2 antispoofing et vpn
-
-Règles firewall (FW-02) :
-1. Allow OpenVPN
-     - Action : pass
-     - Interface : OpenVPN
-     - Address Family : Ipv4
-     - Protocol : any
-     - Source : Network : 10.0.58.0/24
-2. Allow OpenVPN :
-     - Action : pass
-     - Interface : WAN
-     - Address Family : Ipv4
-     - Protocol : udp
-     - Source : any
-     - Port range : 1194 -> 1194
-
-     
 <details>
 <summary>Config OpenVPN client</summary>
 <br>
@@ -191,3 +192,9 @@ ace669bc072b775cafaa627cf0e18738
 -----END OpenVPN Static key V1-----
 </tls-auth>
 ```
+</details>
+
+> [!IMPORTANT]
+> Pour se connecter depuis le client : `openvpn --config /home/openvpn/config.ovpn`
+> On se connecte via la em0 sur le FW01 pour simuler une connexion vers internet, on doit enlever la règle anti spoofing, car le client a aussi une ip > > privé obtenue avec la nat. Donc actuellement on peut pas faire fonctionner les 2 antispoofing et vpn
+     
