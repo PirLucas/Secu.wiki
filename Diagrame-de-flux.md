@@ -1,3 +1,36 @@
-Port 443:
+schéma global (incompréhensible en lui-même, mais ça donne un aperçu du nombre d'ouvertures en fonction des zones)
 
-![image](https://github.com/PirLucas/Secu/assets/93054207/ed81edd5-89f8-4f25-9b4a-76f588db183f)
+![image](https://github.com/PirLucas/Secu/assets/93054207/9547a75e-af84-4b46-bac0-77f98ef87d79)
+
+
+
+<details>
+<summary>Port 443</summary>
+<img src="https://github.com/PirLucas/Secu/assets/93054207/ed81edd5-89f8-4f25-9b4a-76f588db183f">
+</details>
+
+
+<details>
+<summary>Port 80</summary>
+<img src="https://github.com/PirLucas/Secu/assets/93054207/25b5b46e-c4ba-4c2e-87e0-15641c2265bf">
+</details>
+
+<details>
+<summary>Port 53</summary>
+<img src="https://github.com/PirLucas/Secu/assets/93054207/6f5d076d-b648-4ef8-bc31-b38bc62a7ae1">
+</details>
+
+<details>
+<summary>Port 67</summary>
+<img src="https://github.com/PirLucas/Secu/assets/93054207/2d95aad2-66d2-4649-81d1-9e0efa33e0aa">
+</details>
+
+<details>
+<summary>Port 22</summary>
+<img src="https://github.com/PirLucas/Secu/assets/93054207/2f6ae853-b0c3-43f3-b658-a6cec63c0a8c">
+</details>
+
+<details>
+<summary>Port 3306</summary>
+<img src="https://github.com/PirLucas/Secu/assets/93054207/0e69c549-3e5d-4470-912e-d046de259e13">
+</details>
