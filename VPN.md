@@ -198,5 +198,6 @@ ace669bc072b775cafaa627cf0e18738
 
 > [!IMPORTANT]
 > Pour se connecter depuis le client : `openvpn --config /home/openvpn/config.ovpn`
-> On se connecte via la em0 sur le FW01 pour simuler une connexion vers internet, on doit enlever la règle anti spoofing, car le client a aussi une ip > > privé obtenue avec la nat. Donc actuellement on peut pas faire fonctionner les 2 antispoofing et vpn
+> On se connecte via la em0 sur le FW01 pour simuler une connexion vers internet, on doit enlever la règle anti spoofing, car le client a aussi une ip
+> privé obtenue avec la nat (*on n'arrive pas à obtenir l'adresse IP publique de la NAT*) . Donc actuellement on peut pas faire fonctionner les 2 anti-spoofing et vpn.
      
