@@ -116,6 +116,14 @@
 			<ipaddr>10.0.13.254</ipaddr>
 			<subnet>30</subnet>
 		</opt2>
+		<opt3>
+			<descr><![CDATA[openvpn_client]]></descr>
+			<if>em5</if>
+			<enable></enable>
+			<spoofmac></spoofmac>
+			<ipaddr>10.0.45.254</ipaddr>
+			<subnet>30</subnet>
+		</opt3>
 	</interfaces>
 	<staticroutes>
 		<route>
@@ -557,15 +565,80 @@
 				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 			</created>
 		</rule>
+		<rule>
+			<id></id>
+			<tracker>1702694902</tracker>
+			<type>pass</type>
+			<interface>opt3</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tag></tag>
+			<tagged></tagged>
+			<max></max>
+			<max-src-nodes></max-src-nodes>
+			<max-src-conn></max-src-conn>
+			<max-src-states></max-src-states>
+			<statetimeout></statetimeout>
+			<statetype><![CDATA[keep state]]></statetype>
+			<os></os>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<any></any>
+			</destination>
+			<descr></descr>
+			<updated>
+				<time>1702694902</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</updated>
+			<created>
+				<time>1702694902</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</created>
+			<disabled></disabled>
+		</rule>
+		<rule>
+			<id></id>
+			<tracker>1702692576</tracker>
+			<type>pass</type>
+			<interface>opt3</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tag></tag>
+			<tagged></tagged>
+			<max></max>
+			<max-src-nodes></max-src-nodes>
+			<max-src-conn></max-src-conn>
+			<max-src-states></max-src-states>
+			<statetimeout></statetimeout>
+			<statetype><![CDATA[keep state]]></statetype>
+			<os></os>
+			<protocol>udp</protocol>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<any></any>
+				<port>1194</port>
+			</destination>
+			<descr><![CDATA[Client OpenVPN vers Serveur OpenVPN]]></descr>
+			<updated>
+				<time>1702692576</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</updated>
+			<created>
+				<time>1702692576</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</created>
+		</rule>
 		<separator>
 			<lan></lan>
 			<opt1></opt1>
 			<wan></wan>
 			<opt2></opt2>
+			<opt3></opt3>
 		</separator>
 	</filter>
-	<shaper>
-	</shaper>
+	<shaper></shaper>
 	<ipsec>
 		<client></client>
 	</ipsec>
@@ -672,8 +745,7 @@
 		<period>10</period>
 	</widgets>
 	<openvpn></openvpn>
-	<dnshaper>
-	</dnshaper>
+	<dnshaper></dnshaper>
 	<unbound>
 		<enable></enable>
 		<dnssec></dnssec>
@@ -728,8 +800,8 @@
 		<prv>LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV2Z0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktnd2dnU2tBZ0VBQW9JQkFRQzQ5Y3VxamVaUzhGWG8KYkxSeTBVbXl0cncwQzRJcUJhd0hIOFlhK25Nc1pQcXg5SnV4ZVZtb3o3OExDMnNEV25Daks2UUFOclp5WUNoNwo5MzU0Qnp1OE1rY0lUbitVZGdUa3BJZzVpbzJpL2pyY3hDMGFaTVUwM1VJSVBGcVlNRy9Gd3ZHckJWQVlsMEpUCm9MNndqQWRCUVBBUFVRQytueENKbmJnVlh2R0FLQjhxVGI0R2dUbjFpemtYeFJ0Nk9xUXhGYXB5TUZhZGdEaGoKN21BOTBUWDl2Z3ZKZklWd3oxMEJkcEhHdkRHMitQV05TZlJsdDVWS2pxVUNyRHNXN0ZYdUNId1MzOUZnandsegoyOUxnRm1zcFhpWk1VT25vM25Oek1hWHNITlV6QytDQzdlcjRZRDNvMXVGQzBOaWJIcmR0eXJLczFBUkNiSkhECnA3OGxpTVBOQWdNQkFBRUNnZ0VBQmZhZXoydnR6aVREa0UvWTdZN0Q0b2d6dnpYVHg0a1JSOVdGYko5QWtXRGMKR0ZxN25sZzhSTTRWNmNRL2VnY3pkSDlXdFU4T1NOZkMxbVJmWm4xTk5yOGtQU2RTdzdXZWFNVEpRNW10QVdGVApBb1Vzc3hvbXBaS3dxMVZPMG5OVlZ6bjIwcjNFSEZiY0k1Z2VMZEVGOXR1aUljeEp5dHVVQyt2UzRKV0VFYzZyClVsLzU1bUJlZWhMQWdJS2RGaWRvMTlZMERUS2JLaHFYanRQVUpqZnV1UnlXaFl1ZXhiMVB5M2g2UHVXaTBpbjIKRHBzZTVXZmlsZHRXVjdJMERmT2ppTVhRN21MNnpKVXRGMCtyQkVPR2NPemRlczg4eEVPVnUxcCtiQkJUcERtZQphK0JiVHZsbmFVSmtsVkRtVjltNC9UOVhra095SktNaDBqYWU5U2RoWVFLQmdRRGJKR0NXSEVEbVo5OU5wa25xCkh1RExMMFpMQjN4VUFuQTcwa1J2cnBNdGZ3aGVtZVZUUzBMMkJxS3pZVTZ6YVFIbzhQcUhTOERtc05qVStzYkUKc0s2YnIvanJPa2wzTXpydmFiVGZNUkRlOTFpb2c2RjVLRXp4L2gwQWdQQTJ1ZG1ia2d4bkdLSkdrM0Uxd3FPcworYTFqNEk4VW5YZzhXYzdDRFpvU1BzT2N1UUtCZ1FEWUVhUnVCVnQ3bWg5dWdEK0RLaG9lNGk3Yk1Eb1ZxWUpsCnpUbWh6YUNLQVFqVlJaK2pZZjZXSXFlUGVxVGxNRzMvRi96YjVPeWdrK2QyUUVuUEVOMDZ2TjRNcEVKZWwzYU0KbDgrdVJUQWIxSkx6ZHZDc1RMT3IvWGs3VnpiVTdSd2tERW50bWh6bm44OVdBQzJ5UTRvdXVXb0txWTVmeTk2UwoyWCtLUjBvZHRRS0JnRkNFdlRocWlTNGZYRjBiakcwSmkyOGNuNmRSeU16VldJZWlhcUxlY2hWMVo0M2EzZmdNCjN6Mm1rb0YyYjRSY1FPZG1JNmN5bmw0ay9JYkUzZVBIUjJETTk1ajJnYWZhbXZ6OHlnaDM3c3I5OXdWejJCQzgKVGdsY1pTdWFOS2puQUoyNHUvWGxoenFIVWtGK2tzVXJ1Qm5LbU1mcVZCTllyQytBNyt0a1JGdUJBb0dCQU1hUAo5LzhQdDFHd2dvQW5KYmJoUXgzc21FamdXaEM4TlZSZXREN28zRWJXeW9wTU1IZVNQOGN6VTY4OGN6c1lOWTIvCk9xWE9ERk5KZU9Xb0VPeFV3Q29SbFRJaTVjZE9CQ2tSL2s1VjBPOVNmRFYzc1pkMTZZditKYUlOOVJyYVNBa3MKcmVmSHdCWndPN2I1OVFTa291RnJqWEw4L1JVMkluWHJvUlN2alFJZEFvR0JBSWVFbHVOb0tkSG02RTk5Q3drZApoWjlQbzVPelZlTldtSXNPWXNobFBYeXFlY09RdnUyMEh5Y3VXc0FCU2pBQi9mL0R0SWxHMnZucUw4MWhIWU5mCm9HZUl6OWJhTGQvVU1xM2ZMMlZZQzBpS1VETnduV0FpeUp4aXRVMzRPQlN1Rk9FMmlXYXYzYVdCZUNvS0tZZHEKSGs4YWZ5Q280c2M2MDhscGhLVHFXc2lOCi0tLS0tRU5EIFBSSVZBVEUgS0VZLS0tLS0K</prv>
 	</cert>
 	<revision>
-		<time>1702687321</time>
-		<description><![CDATA[admin@10.0.10.10 (Local Database): Firewall: Rules - saved/edited a firewall rule.]]></description>
+		<time>1702695239</time>
+		<description><![CDATA[admin@10.0.10.10 (Local Database): Firewall: Rules - disabled a firewall rule.]]></description>
 		<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 	</revision>
 	<ppps></ppps>
