@@ -19,7 +19,7 @@ Il génère un certificat autosigné avec ces caractéristiques:
 
 
 <details>
-<summary>Config OpenVPN client</summary>
+<summary>Config</summary>
 <br>
 
 ```
