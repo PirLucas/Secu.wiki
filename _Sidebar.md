@@ -15,7 +15,7 @@
    - [WIFI Guest](https://github.com/PirLucas/Secu/wiki/WIFI-GUEST)
    - [Active Directory](https://github.com/PirLucas/Secu/wiki/AD)
    - [Web Interne](https://github.com/PirLucas/Secu/wiki/Web-Interne)
-   - [Web Externe](https://github.com/PirLucas/Secu/wiki/Web-Externe)
+   - [Web Externe](https://github.com/PirLucas/Secu/wiki/Config-Srv%E2%80%90web%E2%80%90dmz)
    - [Base de donnée](https://github.com/PirLucas/Secu/wiki/DB)
 - [Diagramme de Flux](https://github.com/PirLucas/Secu/wiki/Diagrame-de-flux)
 - [Faiblesses](https://github.com/PirLucas/Secu/wiki/Faiblesses)
