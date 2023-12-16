@@ -22,6 +22,8 @@ Le serveur utilise TLS pour chiffré ses conversations avec ses clients, les cer
 ## Configuration :
 - port : 1194
 - Subnet VPN : 10.0.58.0/24
+> [!NOTE]  
+> Avoir un sous-réseau dédié au VPN permet d'avoir des règles ciblées sur le VPN pour le firewall, ce qui permet de pouvoir faire de l'acceptation pour les médecins en locale, mais pas pour ceux en VPN.
 - 1 utilisateur :
    - username : openvpn_user1
    - mot de passe : openvpn
