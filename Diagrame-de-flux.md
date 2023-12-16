@@ -2,7 +2,8 @@
 
 (incompréhensible en lui-même, mais ça donne un aperçu du nombre d'ouvertures en fonction des zones)
 
-![image](https://github.com/PirLucas/Secu/assets/93054207/9547a75e-af84-4b46-bac0-77f98ef87d79)
+![image](https://github.com/PirLucas/Secu/assets/93054207/c5bce039-60f9-4064-b0fd-1ca6aa2f7b55)
+
 
 
 ## Règles de passages:
