@@ -1,4 +1,4 @@
-# Serveur OpenVPN
+# Serveur DB
 ## Services utilisé :
 MySql
 
@@ -7,7 +7,13 @@ MySql
 
 Il est possible de configurer MySql pour qu'il utilise ssh.
 
-Il génère un certificat autosigné qui utilise SHA256
+Il génère un certificat autosigné avec ces caractéristiques:
+
+- Type de clé : RSA
+- Taille de clé : ??? bits
+- Algorithme : SHA256
+- Durée de validité : 10 ans
+
 
 ## Configuration :
 
