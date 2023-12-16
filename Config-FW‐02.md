@@ -99,6 +99,14 @@
 			<gateway></gateway>
 			<gatewayv6></gatewayv6>
 		</lan>
+		<opt1>
+			<descr><![CDATA[medecins_secretaires]]></descr>
+			<if>em4</if>
+			<enable></enable>
+			<spoofmac></spoofmac>
+			<ipaddr>10.0.21.254</ipaddr>
+			<subnet>30</subnet>
+		</opt1>
 	</interfaces>
 	<staticroutes></staticroutes>
 	<dhcpd>
@@ -424,11 +432,21 @@
 	<vlans></vlans>
 	<qinqs></qinqs>
 	<revision>
-		<time>1702684407</time>
-		<description><![CDATA[(system): Installed OpenVPN Client Export Utility package.]]></description>
-		<username><![CDATA[(system)]]></username>
+		<time>1702686073</time>
+		<description><![CDATA[admin@10.0.10.10 (Local Database): Gateway settings changed]]></description>
+		<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 	</revision>
-	<gateways></gateways>
+	<gateways>
+		<gateway_item>
+			<interface>opt1</interface>
+			<gateway>10.0.21.253</gateway>
+			<name>medecins_secretaires</name>
+			<weight>1</weight>
+			<ipprotocol>inet</ipprotocol>
+			<descr><![CDATA[vers les m&eacute;decins et secr&eacute;taires]]></descr>
+			<gw_down_kill_states></gw_down_kill_states>
+		</gateway_item>
+	</gateways>
 	<captiveportal></captiveportal>
 	<dnsmasq></dnsmasq>
 	<ntpd>
@@ -482,9 +500,8 @@
 			</tabs>
 			<include_file>/usr/local/pkg/openvpn-client-export.inc</include_file>
 		</package>
-		<vpn_openvpn_export>
-			<config></config>
-		</vpn_openvpn_export>
+		<vpn_openvpn_export></vpn_openvpn_export>
 	</installedpackages>
+	<ppps></ppps>
 </pfsense>
 ```
