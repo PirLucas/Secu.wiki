@@ -25,6 +25,7 @@ Le firewall Pfsense étant un firewall stateful, il n'est pas nécessaire (et m�
 <details>
 <summary>Port 53</summary>
 <img src="https://github.com/PirLucas/Secu/assets/93054207/6f5d076d-b648-4ef8-bc31-b38bc62a7ae1">
+<figcaption>Les flux en direction de l'extérieur ne sont autorisé que vers 1.1.1.1 et 8.8.8.8</figcaption>
 </details>
 
 <details>
