@@ -10,6 +10,8 @@
       - [CSW1](https://github.com/PirLucas/Secu/wiki/Config-CSW1)
 - Services :
    - [VPN](https://github.com/PirLucas/Secu/wiki/VPN)
+   - [SFTP Interne](https://github.com/PirLucas/Secu/wiki/SFTP-Interne)
+   - [WIFI Guest](https://github.com/PirLucas/Secu/wiki/WIFI-GUEST)
 - [Diagramme de Flux](https://github.com/PirLucas/Secu/wiki/Diagrame-de-flux)
 - [Faiblesses](https://github.com/PirLucas/Secu/wiki/Faiblesses)
 - [Points d'Améliorations](https://github.com/PirLucas/Secu/wiki/Points-d'am%C3%A9liorations)
