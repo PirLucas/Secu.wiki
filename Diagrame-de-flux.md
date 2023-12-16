@@ -1,9 +1,11 @@
-schéma global (incompréhensible en lui-même, mais ça donne un aperçu du nombre d'ouvertures en fonction des zones)
+## schéma global 
+
+(incompréhensible en lui-même, mais ça donne un aperçu du nombre d'ouvertures en fonction des zones)
 
 ![image](https://github.com/PirLucas/Secu/assets/93054207/9547a75e-af84-4b46-bac0-77f98ef87d79)
 
 
-Règles de passages:
+## Règles de passages:
 
 
 <details>
@@ -38,7 +40,7 @@ Règles de passages:
 </details>
 
 
-Règles de blocage:
+## Règles de blocage:
 
 <details>
 <summary>Les adresses IP privées, utilisées dans le cadre d'une attaque par IP spoofing, sont bloquées</summary>
