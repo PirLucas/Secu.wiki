@@ -432,8 +432,8 @@
 	<vlans></vlans>
 	<qinqs></qinqs>
 	<revision>
-		<time>1702686073</time>
-		<description><![CDATA[admin@10.0.10.10 (Local Database): Gateway settings changed]]></description>
+		<time>1702687870</time>
+		<description><![CDATA[admin@10.0.10.10 (Local Database): Saved CRL CRL OpenVPN]]></description>
 		<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 	</revision>
 	<gateways>
@@ -503,5 +503,13 @@
 		<vpn_openvpn_export></vpn_openvpn_export>
 	</installedpackages>
 	<ppps></ppps>
+	<crl>
+		<refid>657cf47e8104d</refid>
+		<descr><![CDATA[CRL OpenVPN]]></descr>
+		<caref>657cdbfc0b9fa</caref>
+		<method>internal</method>
+		<serial>0</serial>
+		<lifetime>730</lifetime>
+	</crl>
 </pfsense>
 ```
