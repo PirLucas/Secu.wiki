@@ -35,7 +35,7 @@ auth SHA512
 tls-client
 client
 resolv-retry infinite
-remote 192.168.122.72 1194 udp4
+remote 10.0.11.253 1194 udp4
 nobind
 verify-x509-name "OpenVPN_Server" name
 auth-user-pass
