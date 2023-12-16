@@ -42,6 +42,11 @@ Le firewall Pfsense étant un firewall stateful, il n'est pas nécessaire (et m�
 <img src="https://github.com/PirLucas/Secu/assets/93054207/0e69c549-3e5d-4470-912e-d046de259e13">
 </details>
 
+<details>
+<summary>Port 1196 (Open VPN)</summary>
+<img src="https://github.com/PirLucas/Secu/assets/93054207/0e69c549-3e5d-4470-912e-d046de259e13">
+</details>
+
 
 ## Règles de blocage:
 
