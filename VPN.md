@@ -6,6 +6,7 @@ Serveur OpenVPN
    - mot de passe : openvpn
 
 Pour se connecter depuis le client : `openvpn --config /home/openvpn/config.ovpn`
+On se connecte via la em0 sur le FW01 pour simuler une connexion vers internet, on doit enlever la règle anti spoofing, car le client a aussi une ip privé obtenue avec la nat. Donc actuellement on peut pas faire fonctionner les 2 antispoofing et vpn
 
 Règles firewall (FW-02) :
 1. Allow OpenVPN
