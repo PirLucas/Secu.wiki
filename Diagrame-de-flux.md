@@ -3,6 +3,8 @@ schéma global (incompréhensible en lui-même, mais ça donne un aperçu du nom
 ![image](https://github.com/PirLucas/Secu/assets/93054207/9547a75e-af84-4b46-bac0-77f98ef87d79)
 
 
+Règles de passages:
+
 
 <details>
 <summary>Port 443</summary>
@@ -33,4 +35,23 @@ schéma global (incompréhensible en lui-même, mais ça donne un aperçu du nom
 <details>
 <summary>Port 3306</summary>
 <img src="https://github.com/PirLucas/Secu/assets/93054207/0e69c549-3e5d-4470-912e-d046de259e13">
+</details>
+
+
+Règles de blocage:
+
+<details>
+<summary>Les adresses IP privées, utilisées dans le cadre d'une attaque par IP spoofing, sont bloquées</summary>
+<img src="https://github.com/PirLucas/Secu/assets/93054207/0ae7cf60-6d29-448a-af6c-b47b732a9773">
+</details>
+
+
+<details>
+<summary>Les requêtes ping de l'extérieur, utilisées pour une attaque de type smurf ou DoS, sont bloquées</summary>
+<img src="https://github.com/PirLucas/Secu/assets/93054207/0ae7cf60-6d29-448a-af6c-b47b732a9773">
+</details>
+
+<details>
+<summary>Les "gratuitous ARP", càd des requêtes ARP qui ne sont pas le résultat d'une demande, utilisées pour l'ARP spoofing, sont bloquées.</summary>
+<img src="https://github.com/PirLucas/Secu/assets/93054207/0ae7cf60-6d29-448a-af6c-b47b732a9773">
 </details>
