@@ -72,7 +72,6 @@
 			<spoofmac></spoofmac>
 			<alias-address></alias-address>
 			<alias-subnet>32</alias-subnet>
-			<blockpriv></blockpriv>
 			<blockbogons></blockbogons>
 			<ipaddr>dhcp</ipaddr>
 			<dhcphostname></dhcphostname>
@@ -171,6 +170,31 @@
 		<outbound>
 			<mode>automatic</mode>
 		</outbound>
+		<separator></separator>
+		<rule>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<network>wanip</network>
+				<port>1194</port>
+			</destination>
+			<ipprotocol>inet</ipprotocol>
+			<protocol>udp</protocol>
+			<target>10.0.11.253</target>
+			<local-port>1194</local-port>
+			<interface>wan</interface>
+			<descr><![CDATA[redirection openvpn]]></descr>
+			<associated-rule-id>nat_657da906d52929.19152172</associated-rule-id>
+			<updated>
+				<time>1702734086</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</updated>
+			<created>
+				<time>1702734086</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</created>
+		</rule>
 	</nat>
 	<filter>
 		<rule>
@@ -630,6 +654,25 @@
 				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 			</created>
 		</rule>
+		<rule>
+			<source>
+				<any></any>
+			</source>
+			<interface>wan</interface>
+			<ipprotocol>inet</ipprotocol>
+			<protocol>udp</protocol>
+			<destination>
+				<address>10.0.11.253</address>
+				<port>1194</port>
+			</destination>
+			<descr><![CDATA[NAT redirection openvpn]]></descr>
+			<associated-rule-id>nat_657da906d52929.19152172</associated-rule-id>
+			<tracker>1702734086</tracker>
+			<created>
+				<time>1702734086</time>
+				<username><![CDATA[NAT Port Forward]]></username>
+			</created>
+		</rule>
 		<separator>
 			<lan></lan>
 			<opt1></opt1>
@@ -739,6 +782,7 @@
 	<wol></wol>
 	<rrd>
 		<enable></enable>
+		<category>left=system-processor&amp;right=&amp;resolution=300&amp;timePeriod=-1d&amp;startDate=&amp;endDate=&amp;startTime=0&amp;endTime=0&amp;graphtype=line&amp;invert=true&amp;refresh-interval=0</category>
 	</rrd>
 	<widgets>
 		<sequence>system_information:col1:open:0,disks:col1:open:0,netgate_services_and_support:col2:open:0,interfaces:col2:open:0,log:col2:open:0</sequence>
@@ -800,10 +844,11 @@
 		<prv>LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV2Z0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktnd2dnU2tBZ0VBQW9JQkFRQzQ5Y3VxamVaUzhGWG8KYkxSeTBVbXl0cncwQzRJcUJhd0hIOFlhK25Nc1pQcXg5SnV4ZVZtb3o3OExDMnNEV25Daks2UUFOclp5WUNoNwo5MzU0Qnp1OE1rY0lUbitVZGdUa3BJZzVpbzJpL2pyY3hDMGFaTVUwM1VJSVBGcVlNRy9Gd3ZHckJWQVlsMEpUCm9MNndqQWRCUVBBUFVRQytueENKbmJnVlh2R0FLQjhxVGI0R2dUbjFpemtYeFJ0Nk9xUXhGYXB5TUZhZGdEaGoKN21BOTBUWDl2Z3ZKZklWd3oxMEJkcEhHdkRHMitQV05TZlJsdDVWS2pxVUNyRHNXN0ZYdUNId1MzOUZnandsegoyOUxnRm1zcFhpWk1VT25vM25Oek1hWHNITlV6QytDQzdlcjRZRDNvMXVGQzBOaWJIcmR0eXJLczFBUkNiSkhECnA3OGxpTVBOQWdNQkFBRUNnZ0VBQmZhZXoydnR6aVREa0UvWTdZN0Q0b2d6dnpYVHg0a1JSOVdGYko5QWtXRGMKR0ZxN25sZzhSTTRWNmNRL2VnY3pkSDlXdFU4T1NOZkMxbVJmWm4xTk5yOGtQU2RTdzdXZWFNVEpRNW10QVdGVApBb1Vzc3hvbXBaS3dxMVZPMG5OVlZ6bjIwcjNFSEZiY0k1Z2VMZEVGOXR1aUljeEp5dHVVQyt2UzRKV0VFYzZyClVsLzU1bUJlZWhMQWdJS2RGaWRvMTlZMERUS2JLaHFYanRQVUpqZnV1UnlXaFl1ZXhiMVB5M2g2UHVXaTBpbjIKRHBzZTVXZmlsZHRXVjdJMERmT2ppTVhRN21MNnpKVXRGMCtyQkVPR2NPemRlczg4eEVPVnUxcCtiQkJUcERtZQphK0JiVHZsbmFVSmtsVkRtVjltNC9UOVhra095SktNaDBqYWU5U2RoWVFLQmdRRGJKR0NXSEVEbVo5OU5wa25xCkh1RExMMFpMQjN4VUFuQTcwa1J2cnBNdGZ3aGVtZVZUUzBMMkJxS3pZVTZ6YVFIbzhQcUhTOERtc05qVStzYkUKc0s2YnIvanJPa2wzTXpydmFiVGZNUkRlOTFpb2c2RjVLRXp4L2gwQWdQQTJ1ZG1ia2d4bkdLSkdrM0Uxd3FPcworYTFqNEk4VW5YZzhXYzdDRFpvU1BzT2N1UUtCZ1FEWUVhUnVCVnQ3bWg5dWdEK0RLaG9lNGk3Yk1Eb1ZxWUpsCnpUbWh6YUNLQVFqVlJaK2pZZjZXSXFlUGVxVGxNRzMvRi96YjVPeWdrK2QyUUVuUEVOMDZ2TjRNcEVKZWwzYU0KbDgrdVJUQWIxSkx6ZHZDc1RMT3IvWGs3VnpiVTdSd2tERW50bWh6bm44OVdBQzJ5UTRvdXVXb0txWTVmeTk2UwoyWCtLUjBvZHRRS0JnRkNFdlRocWlTNGZYRjBiakcwSmkyOGNuNmRSeU16VldJZWlhcUxlY2hWMVo0M2EzZmdNCjN6Mm1rb0YyYjRSY1FPZG1JNmN5bmw0ay9JYkUzZVBIUjJETTk1ajJnYWZhbXZ6OHlnaDM3c3I5OXdWejJCQzgKVGdsY1pTdWFOS2puQUoyNHUvWGxoenFIVWtGK2tzVXJ1Qm5LbU1mcVZCTllyQytBNyt0a1JGdUJBb0dCQU1hUAo5LzhQdDFHd2dvQW5KYmJoUXgzc21FamdXaEM4TlZSZXREN28zRWJXeW9wTU1IZVNQOGN6VTY4OGN6c1lOWTIvCk9xWE9ERk5KZU9Xb0VPeFV3Q29SbFRJaTVjZE9CQ2tSL2s1VjBPOVNmRFYzc1pkMTZZditKYUlOOVJyYVNBa3MKcmVmSHdCWndPN2I1OVFTa291RnJqWEw4L1JVMkluWHJvUlN2alFJZEFvR0JBSWVFbHVOb0tkSG02RTk5Q3drZApoWjlQbzVPelZlTldtSXNPWXNobFBYeXFlY09RdnUyMEh5Y3VXc0FCU2pBQi9mL0R0SWxHMnZucUw4MWhIWU5mCm9HZUl6OWJhTGQvVU1xM2ZMMlZZQzBpS1VETnduV0FpeUp4aXRVMzRPQlN1Rk9FMmlXYXYzYVdCZUNvS0tZZHEKSGs4YWZ5Q280c2M2MDhscGhLVHFXc2lOCi0tLS0tRU5EIFBSSVZBVEUgS0VZLS0tLS0K</prv>
 	</cert>
 	<revision>
-		<time>1702695239</time>
-		<description><![CDATA[admin@10.0.10.10 (Local Database): Firewall: Rules - disabled a firewall rule.]]></description>
+		<time>1702734343</time>
+		<description><![CDATA[admin@10.0.10.10 (Local Database): Interfaces settings changed]]></description>
 		<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 	</revision>
-	<ppps></ppps>
+	<ppps>
+	</ppps>
 </pfsense>
 ```
