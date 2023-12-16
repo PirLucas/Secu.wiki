@@ -13,7 +13,7 @@ De plus, si l'un des services fait tomber la machine, tous les services sont arr
 
 ## 2. Intrusions physiques:
 
-Les sous-réseau ayant le plus de droits dans le réseau sont les vlans 20 et 30, le secrétariat et les médecins. Cependant le système n'est pas en mesure de se détecter une utilisation légitime d'une utilisation frauduleuse de ces droits. Si un hacker parvenait à infiltrer physiquement ces réseaux, il serait en mesure d'accéder à un grand nombre de services et donc a cause beaucoup de dégâts. Cette faiblesse ne peut être corrigée que d'un point de vue applicatif.
+Les sous-réseau ayant le plus de droits dans le réseau sont les vlans 20 et 30, le secrétariat et les médecins. Cependant le système n'est pas en mesure de se détecter une utilisation légitime d'une utilisation frauduleuse de ces droits. Si un hacker parvenait à infiltrer physiquement ces réseaux, il serait en mesure d'accéder à un grand nombre de services et donc pourrait causer beaucoup de dégâts. Cette faiblesse ne peut être corrigée que d'un point de vue applicatif.
 
 ## 3. Facteur humain:
 
