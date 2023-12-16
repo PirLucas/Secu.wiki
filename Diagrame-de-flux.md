@@ -7,6 +7,7 @@
 
 ## Règles de passages:
 
+Des images de meilleures qualité seront faites quand le schéma sera définitif
 
 <details>
 <summary>Port 443</summary>
