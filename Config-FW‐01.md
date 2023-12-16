@@ -159,7 +159,42 @@
 			<descr></descr>
 		</route>
 	</staticroutes>
-	<dhcpd></dhcpd>
+	<dhcpd>
+		<opt4>
+			<staticmap>
+				<mac>66:6d:4c:e8:3a:3b</mac>
+				<cid></cid>
+				<ipaddr>10.0.15.2</ipaddr>
+				<hostname>www</hostname>
+				<descr></descr>
+				<filename></filename>
+				<rootpath></rootpath>
+				<defaultleasetime></defaultleasetime>
+				<maxleasetime></maxleasetime>
+				<dnsserver>10.0.15.100</dnsserver>
+				<dnsserver>8.8.8.8</dnsserver>
+				<dnsserver>1.1.1.1</dnsserver>
+				<gateway></gateway>
+				<domain></domain>
+				<domainsearchlist></domainsearchlist>
+				<ddnsdomain></ddnsdomain>
+				<ddnsdomainprimary></ddnsdomainprimary>
+				<ddnsdomainsecondary></ddnsdomainsecondary>
+				<ddnsdomainkeyname></ddnsdomainkeyname>
+				<ddnsdomainkeyalgorithm>hmac-md5</ddnsdomainkeyalgorithm>
+				<ddnsdomainkey></ddnsdomainkey>
+				<tftp></tftp>
+				<ldap></ldap>
+				<nextserver></nextserver>
+				<filename32></filename32>
+				<filename64></filename64>
+				<filename32arm></filename32arm>
+				<filename64arm></filename64arm>
+				<uefihttpboot></uefihttpboot>
+				<numberoptions></numberoptions>
+			</staticmap>
+		</opt4>
+	</dhcpd>
 	<dhcpdv6></dhcpdv6>
 	<snmpd>
 		<syslocation></syslocation>
@@ -176,9 +211,105 @@
 	</syslog>
 	<nat>
 		<outbound>
-			<mode>automatic</mode>
+			<mode>hybrid</mode>
+			<rule>
+				<source>
+					<network>10.0.15.0/24</network>
+				</source>
+				<sourceport></sourceport>
+				<descr><![CDATA[OUtbound Nat for 10.0.15.0/24]]></descr>
+				<target>wanip</target>
+				<target_subnet></target_subnet>
+				<interface>wan</interface>
+				<poolopts></poolopts>
+				<source_hash_key></source_hash_key>
+				<ipprotocol>inet</ipprotocol>
+				<destination>
+					<any></any>
+				</destination>
+				<updated>
+					<time>1702758854</time>
+					<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+				</updated>
+				<created>
+					<time>1702758854</time>
+					<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+				</created>
+			</rule>
 		</outbound>
 		<separator></separator>
+		<rule>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<network>wanip</network>
+				<port>80</port>
+			</destination>
+			<ipprotocol>inet</ipprotocol>
+			<protocol>tcp</protocol>
+			<target>10.0.15.2</target>
+			<local-port>80</local-port>
+			<interface>wan</interface>
+			<descr><![CDATA[Internet vers http]]></descr>
+			<associated-rule-id>nat_657e2d2de28a86.24301302</associated-rule-id>
+			<updated>
+				<time>1702767917</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</updated>
+			<created>
+				<time>1702767917</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</created>
+		</rule>
+		<rule>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<network>wanip</network>
+				<port>53</port>
+			</destination>
+			<ipprotocol>inet</ipprotocol>
+			<protocol>tcp/udp</protocol>
+			<target>10.0.15.100</target>
+			<local-port>53</local-port>
+			<interface>wan</interface>
+			<descr><![CDATA[Forward port DNS to SOA]]></descr>
+			<associated-rule-id></associated-rule-id>
+			<updated>
+				<time>1702753930</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</updated>
+			<created>
+				<time>1702753930</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</created>
+		</rule>
+		<rule>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<network>wanip</network>
+				<port>443</port>
+			</destination>
+			<ipprotocol>inet</ipprotocol>
+			<protocol>tcp</protocol>
+			<target>10.0.15.2</target>
+			<local-port>443</local-port>
+			<interface>wan</interface>
+			<descr><![CDATA[internet vers https web server]]></descr>
+			<associated-rule-id></associated-rule-id>
+			<updated>
+				<time>1702751483</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</updated>
+			<created>
+				<time>1702751483</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</created>
+		</rule>
 		<rule>
 			<source>
 				<any></any>
@@ -205,6 +336,39 @@
 		</rule>
 	</nat>
 	<filter>
+		<rule>
+			<id></id>
+			<tracker>1702753689</tracker>
+			<type>pass</type>
+			<interface>wan</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tag></tag>
+			<tagged></tagged>
+			<max></max>
+			<max-src-nodes></max-src-nodes>
+			<max-src-conn></max-src-conn>
+			<max-src-states></max-src-states>
+			<statetimeout></statetimeout>
+			<statetype><![CDATA[keep state]]></statetype>
+			<os></os>
+			<protocol>tcp/udp</protocol>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<address>10.0.15.100</address>
+				<port>53</port>
+			</destination>
+			<descr><![CDATA[internet vers soa public]]></descr>
+			<updated>
+				<time>1702753689</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</updated>
+			<created>
+				<time>1702753689</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</created>
+		</rule>
 		<rule>
 			<id></id>
 			<tracker>1702748432</tracker>
@@ -262,14 +426,14 @@
 				<port>443</port>
 			</destination>
 			<descr><![CDATA[INTERNET TO WEBSERVER]]></descr>
-			<updated>
-				<time>1702746335</time>
-				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
-			</updated>
 			<created>
 				<time>1702746335</time>
 				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 			</created>
+			<updated>
+				<time>1702768232</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</updated>
 		</rule>
 		<rule>
 			<id></id>
@@ -387,6 +551,40 @@
 				<time>1702734086</time>
 				<username><![CDATA[NAT Port Forward]]></username>
 			</created>
+		</rule>
+		<rule>
+			<id></id>
+			<tracker>1702767917</tracker>
+			<type>pass</type>
+			<interface>wan</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tag></tag>
+			<tagged></tagged>
+			<max></max>
+			<max-src-nodes></max-src-nodes>
+			<max-src-conn></max-src-conn>
+			<max-src-states></max-src-states>
+			<statetimeout></statetimeout>
+			<statetype><![CDATA[keep state]]></statetype>
+			<os></os>
+			<protocol>tcp</protocol>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<address>10.0.15.2</address>
+				<port>80</port>
+			</destination>
+			<descr><![CDATA[NAT Internet vers http]]></descr>
+			<associated-rule-id>nat_657e2d2de28a86.24301302</associated-rule-id>
+			<created>
+				<time>1702767917</time>
+				<username><![CDATA[NAT Port Forward]]></username>
+			</created>
+			<updated>
+				<time>1702768000</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</updated>
 		</rule>
 		<rule>
 			<id></id>
@@ -844,6 +1042,39 @@
 				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 			</created>
 		</rule>
+		<rule>
+			<id></id>
+			<tracker>1702751726</tracker>
+			<type>pass</type>
+			<interface>opt4</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tag></tag>
+			<tagged></tagged>
+			<max></max>
+			<max-src-nodes></max-src-nodes>
+			<max-src-conn></max-src-conn>
+			<max-src-states></max-src-states>
+			<statetimeout></statetimeout>
+			<statetype><![CDATA[keep state]]></statetype>
+			<os></os>
+			<protocol>tcp/udp</protocol>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<address>10.0.15.100</address>
+				<port>53</port>
+			</destination>
+			<descr><![CDATA[Allow DNS Queries to SOA]]></descr>
+			<updated>
+				<time>1702751726</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</updated>
+			<created>
+				<time>1702751726</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</created>
+		</rule>
 		<separator>
 			<lan></lan>
 			<opt1></opt1>
@@ -853,8 +1084,7 @@
 			<opt4></opt4>
 		</separator>
 	</filter>
-	<shaper>
-	</shaper>
+	<shaper></shaper>
 	<ipsec>
 		<client></client>
 	</ipsec>
@@ -962,8 +1192,7 @@
 		<period>10</period>
 	</widgets>
 	<openvpn></openvpn>
-	<dnshaper>
-	</dnshaper>
+	<dnshaper></dnshaper>
 	<unbound>
 		<enable></enable>
 		<dnssec></dnssec>
@@ -973,6 +1202,12 @@
 		<hideidentity></hideidentity>
 		<hideversion></hideversion>
 		<dnssecstripped></dnssecstripped>
+		<domainoverrides>
+			<domain>meditechbelgica.be</domain>
+			<ip>10.0.15.100</ip>
+			<descr></descr>
+			<tls_hostname></tls_hostname>
+		</domainoverrides>
 	</unbound>
 	<vlans></vlans>
 	<qinqs></qinqs>
@@ -1018,8 +1253,8 @@
 		<prv>LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV2Z0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktnd2dnU2tBZ0VBQW9JQkFRQzQ5Y3VxamVaUzhGWG8KYkxSeTBVbXl0cncwQzRJcUJhd0hIOFlhK25Nc1pQcXg5SnV4ZVZtb3o3OExDMnNEV25Daks2UUFOclp5WUNoNwo5MzU0Qnp1OE1rY0lUbitVZGdUa3BJZzVpbzJpL2pyY3hDMGFaTVUwM1VJSVBGcVlNRy9Gd3ZHckJWQVlsMEpUCm9MNndqQWRCUVBBUFVRQytueENKbmJnVlh2R0FLQjhxVGI0R2dUbjFpemtYeFJ0Nk9xUXhGYXB5TUZhZGdEaGoKN21BOTBUWDl2Z3ZKZklWd3oxMEJkcEhHdkRHMitQV05TZlJsdDVWS2pxVUNyRHNXN0ZYdUNId1MzOUZnandsegoyOUxnRm1zcFhpWk1VT25vM25Oek1hWHNITlV6QytDQzdlcjRZRDNvMXVGQzBOaWJIcmR0eXJLczFBUkNiSkhECnA3OGxpTVBOQWdNQkFBRUNnZ0VBQmZhZXoydnR6aVREa0UvWTdZN0Q0b2d6dnpYVHg0a1JSOVdGYko5QWtXRGMKR0ZxN25sZzhSTTRWNmNRL2VnY3pkSDlXdFU4T1NOZkMxbVJmWm4xTk5yOGtQU2RTdzdXZWFNVEpRNW10QVdGVApBb1Vzc3hvbXBaS3dxMVZPMG5OVlZ6bjIwcjNFSEZiY0k1Z2VMZEVGOXR1aUljeEp5dHVVQyt2UzRKV0VFYzZyClVsLzU1bUJlZWhMQWdJS2RGaWRvMTlZMERUS2JLaHFYanRQVUpqZnV1UnlXaFl1ZXhiMVB5M2g2UHVXaTBpbjIKRHBzZTVXZmlsZHRXVjdJMERmT2ppTVhRN21MNnpKVXRGMCtyQkVPR2NPemRlczg4eEVPVnUxcCtiQkJUcERtZQphK0JiVHZsbmFVSmtsVkRtVjltNC9UOVhra095SktNaDBqYWU5U2RoWVFLQmdRRGJKR0NXSEVEbVo5OU5wa25xCkh1RExMMFpMQjN4VUFuQTcwa1J2cnBNdGZ3aGVtZVZUUzBMMkJxS3pZVTZ6YVFIbzhQcUhTOERtc05qVStzYkUKc0s2YnIvanJPa2wzTXpydmFiVGZNUkRlOTFpb2c2RjVLRXp4L2gwQWdQQTJ1ZG1ia2d4bkdLSkdrM0Uxd3FPcworYTFqNEk4VW5YZzhXYzdDRFpvU1BzT2N1UUtCZ1FEWUVhUnVCVnQ3bWg5dWdEK0RLaG9lNGk3Yk1Eb1ZxWUpsCnpUbWh6YUNLQVFqVlJaK2pZZjZXSXFlUGVxVGxNRzMvRi96YjVPeWdrK2QyUUVuUEVOMDZ2TjRNcEVKZWwzYU0KbDgrdVJUQWIxSkx6ZHZDc1RMT3IvWGs3VnpiVTdSd2tERW50bWh6bm44OVdBQzJ5UTRvdXVXb0txWTVmeTk2UwoyWCtLUjBvZHRRS0JnRkNFdlRocWlTNGZYRjBiakcwSmkyOGNuNmRSeU16VldJZWlhcUxlY2hWMVo0M2EzZmdNCjN6Mm1rb0YyYjRSY1FPZG1JNmN5bmw0ay9JYkUzZVBIUjJETTk1ajJnYWZhbXZ6OHlnaDM3c3I5OXdWejJCQzgKVGdsY1pTdWFOS2puQUoyNHUvWGxoenFIVWtGK2tzVXJ1Qm5LbU1mcVZCTllyQytBNyt0a1JGdUJBb0dCQU1hUAo5LzhQdDFHd2dvQW5KYmJoUXgzc21FamdXaEM4TlZSZXREN28zRWJXeW9wTU1IZVNQOGN6VTY4OGN6c1lOWTIvCk9xWE9ERk5KZU9Xb0VPeFV3Q29SbFRJaTVjZE9CQ2tSL2s1VjBPOVNmRFYzc1pkMTZZditKYUlOOVJyYVNBa3MKcmVmSHdCWndPN2I1OVFTa291RnJqWEw4L1JVMkluWHJvUlN2alFJZEFvR0JBSWVFbHVOb0tkSG02RTk5Q3drZApoWjlQbzVPelZlTldtSXNPWXNobFBYeXFlY09RdnUyMEh5Y3VXc0FCU2pBQi9mL0R0SWxHMnZucUw4MWhIWU5mCm9HZUl6OWJhTGQvVU1xM2ZMMlZZQzBpS1VETnduV0FpeUp4aXRVMzRPQlN1Rk9FMmlXYXYzYVdCZUNvS0tZZHEKSGs4YWZ5Q280c2M2MDhscGhLVHFXc2lOCi0tLS0tRU5EIFBSSVZBVEUgS0VZLS0tLS0K</prv>
 	</cert>
 	<revision>
-		<time>1702748432</time>
-		<description><![CDATA[admin@10.0.10.10 (Local Database): Firewall: Rules - saved/edited a firewall rule.]]></description>
+		<time>1702768315</time>
+		<description><![CDATA[admin@10.0.10.10 (Local Database): Firewall: Rules - enabled a firewall rule.]]></description>
 		<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 	</revision>
 	<ppps></ppps>
