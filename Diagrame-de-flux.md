@@ -7,7 +7,9 @@
 
 ## Règles de passages:
 
-Des images de meilleures qualité seront faites quand le schéma sera définitif
+Des images de meilleures qualité seront faites quand le schéma sera définitif.
+
+Le firewall Pfsense étant un firewall stateful, il n'est pas nécessaire (et même à éviter) d'ouvrir un port dans les deux sens pour qu'un requête puisse faire l'aller-retour. Par conséquent les règles sont configurées uniquement pour autoriser les flux venant des machines qui initient l'échange.  
 
 <details>
 <summary>Port 443</summary>
