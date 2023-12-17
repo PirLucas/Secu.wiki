@@ -57,6 +57,7 @@ ssh-copy-id -i ~/.ssh/id_rsa.pub user@server
 
 > [! IMPORTANT]
 > Modification dans les paramètres du serveur SSH dans '/etc/ssh/sshd_config'
+
 > ```
 > PasswordAuthentication no
 > PubkeyAuthentication yes
