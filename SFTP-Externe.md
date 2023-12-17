@@ -1,8 +1,6 @@
-<summary> Intra
 <details>
 test
 </details>
-</summary>
 Installer OpenSSH Server:
 ```
 sudo apt-get update
