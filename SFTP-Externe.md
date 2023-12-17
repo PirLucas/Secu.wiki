@@ -1,9 +1,8 @@
 <details>
 <summary>
-what
+Mise en place du serveur SFTP
 </summary>
-test
-</details>
+
 Installer OpenSSH Server:
 ```
 sudo apt-get update
@@ -40,3 +39,4 @@ Vérifier l'accès SFTP:
 ```
 sftp sftpuser@<Linux_machine_IP>
 ```
+</details>
