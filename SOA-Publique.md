@@ -91,7 +91,12 @@ include "/etc/bind/named.conf.local";
 include "/etc/bind/named.conf.default-zones";
 ```
 
+</details>
+
+<details>
+<summary>
 named.conf.default-zones:
+</summary>
 
 ```
 // prime the server with knowledge of the root servers
@@ -131,5 +136,5 @@ zone "meditechbelgica.be" IN {
 	notify no;
 };
 ```
-
 </details>
+
