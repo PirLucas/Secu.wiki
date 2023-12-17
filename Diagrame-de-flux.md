@@ -52,7 +52,7 @@ Le firewall Pfsense étant un firewall stateful, il n'est pas nécessaire (et m�
 </details>
 
 <details>
-<summary>ICMP</summary>
+<summary>ICMP request</summary>
 <img src="https://github.com/PirLucas/Secu/assets/93054207/3ccc2192-65dd-4e8a-998e-d6f18db01033">
 </details>
 
