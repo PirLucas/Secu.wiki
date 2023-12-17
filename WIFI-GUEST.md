@@ -10,13 +10,20 @@ Les personnes utilisant le wifi n'ont aucun accès au réseau privé, les machin
 
 ## Protocole utilisé 
 
-Nous choisissons le service de sécurité WPA3-PSK(Pre-Shared Key) domestique avec passphrase forte.
+Nous choisissons le service de sécurité WPA3-SAE domestique avec passphrase forte.
 Cette passphrase serrait donnée à tous les patients et employés de l'hopital et serrait aussi disponible à l'acceuil. 
 
 Nous choisissons WPA3 car les bénéfices en sécurité par rapport à WPA2 sont conséquent, un point très important surtout dans le domaine de la santé qui contient des informations sensibles et fonctionne avec des systèmes vitaux pour les patients.
 
-Les améliorations par rapport à WP2 sont : 
-  - 
+Les améliorations par rapport à WP2 dans notre cas d'utilisation sont : 
+  - **Processus d'authentification** : WPA3 introduit le protocole **« Simultaneous Authentication of Equals » (SAE) ou Dragonfly**, qui offre une protection renforcée contre les attaques 
+    par dictionnaire hors ligne et par devinette de mot de passe. 
+    Alors que WPA2 utilise PSK « Password Shared Key » où les utilisateurs saisissent un mot de passe partagé pour s'authentifier et accéder au réseau.
+  - **Cryptage individualisé des données** : WPA3 offre un cryptage individualisé des données pour chaque appareil connecté au réseau, même dans les réseaux 
+    Wi-Fi ouverts. Cela signifie que chaque appareil possède sa propre clé de cryptage, améliorant ainsi la confidentialité et la sécurité. En WPA2, tous 
+    les appareils connectés au même réseau partagent la même clé de cryptage.
+  - **Protection contre les attaques** : WPA3 corrige certaines vulnérabilités et faiblesses de sécurité trouvées dans WPA2, notamment la vulnérabilité 
+    KRACK (Key Reinstallation Attack).
 ## Chiffrement
 
 ## Explication config
