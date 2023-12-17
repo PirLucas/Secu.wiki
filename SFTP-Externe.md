@@ -8,7 +8,7 @@ Installer OpenSSH Server:
 sudo apt-get update
 sudo apt-get install openssh-server
 ```
-Configurer SSH pour SFTP:
+Configurer SSH pour SFTP (éditer '/etc/ssh/sshd_config'):
 ```
 Subsystem sftp /usr/lib/openssh/sftp-server
 
@@ -61,3 +61,14 @@ ssh-copy-id -i ~/.ssh/id_rsa.pub user@server
 > AuthorizedKeysFile .ssh/authorized_keys
 > ChallengeResponseAuthentication no
 > ```
+
+Après les changement il faut réinitialiser le service SSH:
+```
+sudo systemctl restart sshd
+```
+
+Modifier les permissions pour le directory **.ssh**:
+```
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys
+```
