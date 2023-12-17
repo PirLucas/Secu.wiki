@@ -1,3 +1,5 @@
+# Config :
+
 ```xml
 <?xml version="1.0"?>
 <pfsense>
@@ -1260,3 +1262,7 @@
 	<ppps></ppps>
 </pfsense>
 ```
+
+
+# Règles par interfaces
+
