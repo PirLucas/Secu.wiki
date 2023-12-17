@@ -45,6 +45,7 @@ sftp sftpuser@<Linux_machine_IP>
 <summary>
 Authentification par clé publique:
 </summary>
+
 Génération des clés SSH:
 ```
 ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
