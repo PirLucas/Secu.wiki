@@ -19,5 +19,9 @@
    - [Web Externe](https://github.com/PirLucas/Secu/wiki/Config-Srv%E2%80%90web%E2%80%90dmz)
    - [Base de donnée](https://github.com/PirLucas/Secu/wiki/DB)
 - [Diagramme de Flux](https://github.com/PirLucas/Secu/wiki/Diagrame-de-flux)
+      - [Schéma global](https://github.com/PirLucas/Secu/wiki/Diagrame-de-flux#sch%C3%A9ma-global)
+      - [Règles de passage](https://github.com/PirLucas/Secu/wiki/Diagrame-de-flux#r%C3%A8gles-de-passages)
+      - [Règles de blocage](https://github.com/PirLucas/Secu/wiki/Diagrame-de-flux#r%C3%A8gles-de-blocage)
+
 - [Faiblesses](https://github.com/PirLucas/Secu/wiki/Faiblesses)
 - [Points d'Améliorations](https://github.com/PirLucas/Secu/wiki/Points-d'am%C3%A9liorations)
