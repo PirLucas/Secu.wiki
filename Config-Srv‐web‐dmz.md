@@ -4,6 +4,7 @@ un serveur web cool 😎
 <summary>
 apache2.conf
 </summary>
+
 ```
 # This is the main Apache server configuration file.  It contains the
 # configuration directives that give the server its instructions.
@@ -227,4 +228,5 @@ IncludeOptional sites-enabled/*.conf
 
 # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
 ```
+
 </details>
