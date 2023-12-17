@@ -10,7 +10,7 @@ Les personnes utilisant le wifi n'ont aucun accès au réseau privé, les machin
 
 ## Protocole utilisé 
 
-Nous choisissons le service de sécurité WPA3-SAE domestique avec passphrase forte.
+Nous choisissons le protocole de sécurité WPA3-SAE domestique avec passphrase forte.
 Cette passphrase serrait donnée à tous les patients et employés de l'hopital et serrait aussi disponible à l'acceuil. 
 
 Nous choisissons WPA3 car les bénéfices en sécurité par rapport à WPA2 sont conséquent, un point très important surtout dans le domaine de la santé qui contient des informations sensibles et fonctionne avec des systèmes vitaux pour les patients.
