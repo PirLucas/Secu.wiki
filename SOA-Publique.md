@@ -8,8 +8,11 @@ nameserver 10.0.15.254
 ```
 </details>
 
-
+<details>
+<summary>
 named.conf.options
+</summary>
+
 ```
 options {
 	directory "/var/cache/bind";
@@ -39,7 +42,13 @@ options {
 
 ```
 
+</details>
+
+<details>
+<summary>
 meditechbelgica.be.zone
+</summary>
+
 ```
 $TTL 86400
 @	IN	SOA	soa.meditechbelgica.be. admin.meditechbelgica.be. (
@@ -61,7 +70,13 @@ soa	IN	A	10.0.15.100 ; IP of DNS/SOA
 www	IN	A	10.0.15.2
 ```
 
+</details>
+
+<details>
+<summary>
 named.conf
+</summary>
+
 ```
 // This is the primary configuration file for the BIND DNS server named.
 //
@@ -116,3 +131,5 @@ zone "meditechbelgica.be" IN {
 	notify no;
 };
 ```
+
+</details>
