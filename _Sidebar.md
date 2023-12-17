@@ -18,6 +18,7 @@
    - [Web Interne](https://github.com/PirLucas/Secu/wiki/Web-Interne)
    - [Web Externe](https://github.com/PirLucas/Secu/wiki/Config-Srv%E2%80%90web%E2%80%90dmz)
    - [Base de donnée](https://github.com/PirLucas/Secu/wiki/DB)
+   - [SOA Publique](https://github.com/PirLucas/Secu/wiki/SOA-Publique)
 * [Diagramme de Flux](https://github.com/PirLucas/Secu/wiki/Diagrame-de-flux) :
     *  [Schéma global](https://github.com/PirLucas/Secu/wiki/Diagrame-de-flux#sch%C3%A9ma-global)
     *  [Flux autorisés](https://github.com/PirLucas/Secu/wiki/Diagrame-de-flux#flux-autoris%C3%A9s)
