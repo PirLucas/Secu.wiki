@@ -26,4 +26,6 @@ Les améliorations par rapport à WP2 dans notre cas d'utilisation sont :
     KRACK (Key Reinstallation Attack).
 ## Chiffrement
 
+AES pour chiffrement.
+
 ## Explication config
