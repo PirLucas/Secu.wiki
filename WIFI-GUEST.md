@@ -23,9 +23,11 @@ Les améliorations par rapport à WP2 dans notre cas d'utilisation sont :
     Wi-Fi ouverts. Cela signifie que chaque appareil possède sa propre clé de cryptage, améliorant ainsi la confidentialité et la sécurité. En WPA2, tous 
     les appareils connectés au même réseau partagent la même clé de cryptage.
   - **Protection contre les attaques** : WPA3 corrige certaines vulnérabilités et faiblesses de sécurité trouvées dans WPA2, notamment la vulnérabilité 
-    KRACK (Key Reinstallation Attack).
+    KRACK (Key Reinstallation Attack). 
+    L'attaque KRACK utilise une vulnérabilité dans la réinstallation forcée des clés de négociation pour le chiffrement des communications entre 
+    terminaux et access point wifi en WPA2. Permettant à l'attaquant de faire du man in the middle en interceptant le traffic.
 ## Chiffrement
 
-AES pour chiffrement.
+**AES « Advanced Encryption Standard »**  pour le chiffrement entre périphérique client et les AP. Vu que l'on utilise WPA3, AES est intégrer dans le protocole GCMP « Galois/Counter Mode Protocol ».
 
 ## Explication config
