@@ -1,4 +1,7 @@
 <details>
+<summary>
+what
+</summary>
 test
 </details>
 Installer OpenSSH Server:
