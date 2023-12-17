@@ -51,6 +51,11 @@ Le firewall Pfsense étant un firewall stateful, il n'est pas nécessaire (et m�
 <img src="https://github.com/PirLucas/Secu/assets/93054207/bf41bd86-6ebc-4741-9232-c430039fe53d">
 </details>
 
+<details>
+<summary>ICMP</summary>
+<img src="https://github.com/PirLucas/Secu/assets/93054207/3ccc2192-65dd-4e8a-998e-d6f18db01033">
+</details>
+
 
 ## Flux bloqués :
 
