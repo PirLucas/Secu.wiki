@@ -6,8 +6,9 @@
    - Switchs Layer 2
       - [SW-02](https://github.com/PirLucas/Secu/wiki/Config-SW%E2%80%9002)
       - [SW-03](https://github.com/PirLucas/Secu/wiki/Config-SW%E2%80%9003)
-   - Switchs Layer 3
-      - [CSW1](https://github.com/PirLucas/Secu/wiki/Config-CSW1)
+      - [SW-VLAN-20](https://github.com/PirLucas/Secu/wiki/SW%E2%80%90VLAN%E2%80%9020)
+      - [SW-VLAN-30](https://github.com/PirLucas/Secu/wiki/SW%E2%80%90VLAN%E2%80%9030)
+      - [SW-VLAN-20-30](https://github.com/PirLucas/Secu/wiki/SW%E2%80%90VLAN%E2%80%9020%E2%80%9030)
 - Services :
    - [VPN](https://github.com/PirLucas/Secu/wiki/VPN)
    - [SFTP Interne](https://github.com/PirLucas/Secu/wiki/SFTP-Interne)
