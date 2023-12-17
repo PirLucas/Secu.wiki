@@ -76,3 +76,8 @@ chmod 600 ~/.ssh/authorized_keys
 ```
 
 </details>
+
+Depuis le client externe on peut installer FileZilla pour se connecter via une interface graphique:
+```
+sudo apt-get install filezilla
+```
