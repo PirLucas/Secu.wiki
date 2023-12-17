@@ -55,4 +55,6 @@ ssh-copy-id -i ~/.ssh/id_rsa.pub user@server
 
 > [!IMPORTANT]
 > Modification dans les paramètres du serveur SSH
-> ```test```
+> ```
+> qsd
+> ```
