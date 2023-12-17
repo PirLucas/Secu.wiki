@@ -40,3 +40,19 @@ Vérifier l'accès SFTP:
 sftp sftpuser@<Linux_machine_IP>
 ```
 </details>
+
+
+Authentification par clé publique:
+
+Génération des clés SSH:
+```
+ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
+```
+Transférer la clé publique:
+```
+ssh-copy-id -i ~/.ssh/id_rsa.pub user@server
+```
+
+> [!IMPORTANT]
+> Modification dans les paramètres du serveur SSH
+> ```test```
