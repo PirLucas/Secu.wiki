@@ -6,7 +6,7 @@
 
 
 
-## Règles de passages:
+## Flux autorisés:
 
 Des images de meilleures qualité seront faites quand le schéma sera définitif.
 
@@ -50,7 +50,7 @@ Le firewall Pfsense étant un firewall stateful, il n'est pas nécessaire (et m�
 </details>
 
 
-## Règles de blocage:
+## Flux bloqués :
 
 <details>
 <summary>Les adresses IP privées, utilisées dans le cadre d'une attaque par IP spoofing, sont bloquées</summary>
