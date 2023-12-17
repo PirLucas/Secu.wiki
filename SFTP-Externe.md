@@ -41,9 +41,10 @@ sftp sftpuser@<Linux_machine_IP>
 ```
 </details>
 
-
+<details>
+<summary>
 Authentification par clé publique:
-
+</summary>
 Génération des clés SSH:
 ```
 ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
@@ -72,3 +73,5 @@ Modifier les permissions pour le directory **.ssh**:
 chmod 700 ~/.ssh
 chmod 600 ~/.ssh/authorized_keys
 ```
+
+</details>
