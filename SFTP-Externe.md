@@ -1,3 +1,36 @@
+Installer OpenSSH Server:
 ```
 sudo apt-get update
 sudo apt-get install openssh-server
+```
+Configurer SSH pour SFTP:
+```
+Subsystem sftp /usr/lib/openssh/sftp-server
+
+Match Group sftpgroup
+    ChrootDirectory %h
+    ForceCommand internal-sftp
+    AllowTcpForwarding no
+    X11Forwarding no
+```
+
+Créer utilisateur et group dans SFTP:
+```
+sudo groupadd sftpgroup
+sudo adduser --shell /bin/false --ingroup sftpgroup sftpuser
+sudo passwd sftpuser
+```
+Mettre les permissions:
+```
+sudo mkdir -p /home/sftpuser/files
+sudo chown root:root /home/sftpuser
+sudo chown sftpuser:sftpgroup /home/sftpuser/files
+```
+Réinitialiser SSH Service:
+```
+sudo service ssh restart
+```
+Vérifier l'accès SFTP:
+```
+sftp sftpuser@<Linux_machine_IP>
+```
