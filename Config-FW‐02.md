@@ -124,7 +124,7 @@
 			<subnet>24</subnet>
 		</opt4>
 		<opt5>
-			<descr><![CDATA[OPT5]]></descr>
+			<descr><![CDATA[vlan_medecin_accueil]]></descr>
 			<if>em4</if>
 			<spoofmac></spoofmac>
 			<enable></enable>
@@ -320,6 +320,7 @@
 				<time>1702776326</time>
 				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 			</created>
+			<disabled></disabled>
 		</rule>
 		<rule>
 			<id></id>
@@ -480,37 +481,7 @@
 				<time>1702776338</time>
 				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 			</created>
-		</rule>
-		<rule>
-			<id></id>
-			<tracker>1702778397</tracker>
-			<type>pass</type>
-			<interface>opt5</interface>
-			<ipprotocol>inet</ipprotocol>
-			<tag></tag>
-			<tagged></tagged>
-			<max></max>
-			<max-src-nodes></max-src-nodes>
-			<max-src-conn></max-src-conn>
-			<max-src-states></max-src-states>
-			<statetimeout></statetimeout>
-			<statetype><![CDATA[keep state]]></statetype>
-			<os></os>
-			<source>
-				<any></any>
-			</source>
-			<destination>
-				<any></any>
-			</destination>
-			<descr></descr>
-			<updated>
-				<time>1702778397</time>
-				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
-			</updated>
-			<created>
-				<time>1702778397</time>
-				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
-			</created>
+			<disabled></disabled>
 		</rule>
 		<separator>
 			<openvpn></openvpn>
@@ -519,6 +490,7 @@
 			<opt2></opt2>
 			<opt3></opt3>
 			<opt4></opt4>
+			<opt5></opt5>
 		</separator>
 	</filter>
 	<shaper></shaper>
@@ -732,8 +704,8 @@
 	</vlans>
 	<qinqs></qinqs>
 	<revision>
-		<time>1702779078</time>
-		<description><![CDATA[admin@10.0.10.10 (Local Database): Status: Monitoring: updated old configuration.]]></description>
+		<time>1702782029</time>
+		<description><![CDATA[admin@10.0.10.10 (Local Database): Firewall: Rules - disabled a firewall rule.]]></description>
 		<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 	</revision>
 	<gateways>
