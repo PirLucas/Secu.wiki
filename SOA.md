@@ -1,4 +1,4 @@
-resolv.conf
+### resolv.conf
 ```bash
 nameserver 10.0.15.254
 ```
