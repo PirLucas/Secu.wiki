@@ -16,34 +16,44 @@ Le firewall Pfsense étant un firewall stateful, il n'est pas nécessaire (et m�
 
 <details>
 <summary>Port 443</summary>
-<img src="https://github.com/PirLucas/Secu/assets/93054207/ed81edd5-89f8-4f25-9b4a-76f588db183f">
+<img src="
+https://github.com/PirLucas/Secu/assets/93054207/f53d3843-62bc-4d9b-97ce-5c23fffecbe1
+">
 </details>
 
 
 <details>
 <summary>Port 80</summary>
-<img src="https://github.com/PirLucas/Secu/assets/93054207/25b5b46e-c4ba-4c2e-87e0-15641c2265bf">
+<img src="
+https://github.com/PirLucas/Secu/assets/93054207/32bbe616-0122-4d13-a33f-92432d4e3936
+">
 </details>
 
 <details>
 <summary>Port 53</summary>
-<img src="https://github.com/PirLucas/Secu/assets/93054207/6f5d076d-b648-4ef8-bc31-b38bc62a7ae1">
+<img src="https://github.com/PirLucas/Secu/assets/93054207/f3172bc8-86f5-4bdc-b0f3-44aa03cf6bcd">
 <figcaption>Les flux en direction de l'extérieur ne sont autorisé que vers 1.1.1.1 et 8.8.8.8</figcaption>
 </details>
 
 <details>
 <summary>Port 67</summary>
-<img src="https://github.com/PirLucas/Secu/assets/93054207/2d95aad2-66d2-4649-81d1-9e0efa33e0aa">
+<img src="
+https://github.com/PirLucas/Secu/assets/93054207/49783817-db0f-47ab-8ad7-2948170abbb7
+">
 </details>
 
 <details>
 <summary>Port 22</summary>
-<img src="https://github.com/PirLucas/Secu/assets/93054207/2f6ae853-b0c3-43f3-b658-a6cec63c0a8c">
+<img src="
+https://github.com/PirLucas/Secu/assets/93054207/4c276190-d3b5-435f-83b1-bc0a382fc3ca
+">
 </details>
 
 <details>
 <summary>Port 3306</summary>
-<img src="https://github.com/PirLucas/Secu/assets/93054207/0e69c549-3e5d-4470-912e-d046de259e13">
+<img src="
+https://github.com/PirLucas/Secu/assets/93054207/788f9a68-9dc6-4715-95a6-a1cd13435bc3
+">
 </details>
 
 <details>
