@@ -13,6 +13,8 @@ Ce réseau devra comprendre:
 * Une base de donnée interne, utilisée par le serveur web interne
 * Une base de donnée externe, utilisée par le serveur web externe
 * Un active directory, faisant office de DHCP pour médecins et secrétaires
+* Un moyen d'offrir un wifi aux public dans le bâtiment
+* Une connexion VPN vers le réseau interne pour médecins et secrétaires
 
 
 # Schéma final
