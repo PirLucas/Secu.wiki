@@ -25,3 +25,8 @@ Il faudrait donc idéalement faire en sorte que le réseau n'autorise aucun autr
 ## 3. Facteur humain:
 
 Similaire au point précèdent, si une machine du secrétariat ou des médecins venait à être infectée par un malware, le firewall ne serait pas en mesure de différencier une requête légitime d'une utilisation frauduleuse.
+
+## 4. Compatibilité WPA3:
+
+En utilisant le WPA3 pour notre WIFI guest, on crée un environnement plus sure pour les personnes utilisant ce wifi gratuit.
+Mais le WPA3 n'est pas encore majoritairement adopté et les appareils plus anciens ne sont pas tous compatible ce qui peut limiter l'accès internet à certaine personne.
