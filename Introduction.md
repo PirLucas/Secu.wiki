@@ -22,6 +22,27 @@ Ce réseau devra comprendre:
 ![image](https://github.com/PirLucas/Secu/assets/93054207/2247b280-d68c-48f4-97fc-0e64081f81ec)
 
 
+Le réseau est divisé en 3 zones:
+
+Une DMZ, dans laquelle se trouvent tout les servies devant être en interaction directe avec internet
+
+Une zone serveur, dans laquelle se trouvent tout les serveurs accessibles par l'intranet
+
+Un intranet, divisé en deux Vlans:
+   - Une vlan pour les secrétaires
+   - Une vlan pour les médecins
+
+Les deux DB sont isolées des réseau qui les utilisent:
+   - La DB publique possède son propre firewall, étant plus exposée au danger. Idéalement ce firewall devrait être d'un autre type que le FW-01, afin de rendre l'accès plus difficile si le FW-01 est compromis
+   - La DB interne, moins à risques, est sur une autre interface du firewall interne
+
+Il y a donc trois firewalls:
+   - Un firewall externe, chargé de défendre contre les menaces venant d'internet
+
+   - Un firewall interne, assurant que seuls les trafics autorises peuvent circuler en interne
+
+   - Un firewall pour la DB externe, agissant comme seconde protection
+
 # Roles de chacun
 
 Lucas: Schéma, diagramme de flux et configuration globale des firewalls
