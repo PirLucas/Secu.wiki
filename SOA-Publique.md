@@ -1,3 +1,10 @@
+#Considérations importantes
+Pour la mise en place du SOA publique on a dû d'abord établir que notre *DNS Resolver* se trouve sur le Firewall principal c-à-d: **FW-01**.
+
+En sachant ceci on peut simplifier les tâches pour le SOA.
+
+On commence alors par mettre notre *nameserver* sur le fichier dans /etc/resolv.conf.
+
 <details>
 <summary>
 Pour resolv.conf
@@ -7,6 +14,12 @@ Pour resolv.conf
 nameserver 10.0.15.254
 ```
 </details>
+
+
+Le firewall est configuré pour écouter les requêtes à partir de n'importe quelle interface
+
+
+
 
 <details>
 <summary>
@@ -137,4 +150,3 @@ zone "meditechbelgica.be" IN {
 };
 ```
 </details>
-
