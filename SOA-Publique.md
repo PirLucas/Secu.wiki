@@ -3,9 +3,8 @@
 > [!IMPORTANT] 
 > **Pour la mise en place du SOA publique on doit savoir que notre *DNS Resolver* se trouve sur le Firewall principal c-à-d: _FW-01_.**
 
-En sachant ceci on peut simplifier les tâches pour le SOA.
-
 Ce qu'on a fait pour la config c'est d'abord de mettre sur le fichier ```/etc/resolv.conf``` l'IP de l'interface connectée sur le firewall.
+
 <details>
 <summary>
 Pour resolv.conf
