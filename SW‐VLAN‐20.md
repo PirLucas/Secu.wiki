@@ -1,6 +1,6 @@
 ```
 !
-! Last configuration change at 02:40:43 UTC Sun Dec 17 2023
+! Last configuration change at 20:59:41 UTC Mon Dec 18 2023
 !
 version 15.2
 service timestamps debug datetime msec
@@ -62,11 +62,13 @@ interface GigabitEthernet0/2
  negotiation auto
 !
 interface GigabitEthernet0/3
+ switchport access vlan 20
+ switchport mode access
  negotiation auto
 !
 interface GigabitEthernet1/0
  negotiation auto
-!         
+!
 interface GigabitEthernet1/1
  negotiation auto
 !
@@ -87,7 +89,7 @@ interface GigabitEthernet2/2
 !
 interface GigabitEthernet2/3
  negotiation auto
-!
+!         
 interface GigabitEthernet3/0
  negotiation auto
 !
@@ -110,7 +112,7 @@ ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
 !
 !
 !
-!
+!         
 !
 control-plane
 !
