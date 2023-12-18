@@ -135,4 +135,4 @@ zone "meditechbelgica.be" IN {
 ```
 </details>
 
-![Capture d'écran 2023-12-18 093218](https://github.com/PirLucas/Secu/assets/92795126/e1cd53f0-7884-4787-895d-62f1feceee72)
+![Capture d'écran 2023-12-18 093218](https://github.com/PirLucas/Secu/assets/92795126/dd36766f-a24e-4704-8083-82f1c53105b9)
