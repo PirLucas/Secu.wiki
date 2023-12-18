@@ -3,4 +3,4 @@
 
 2. Essayer de mettre en place et suivre au mieux les standards du milieu comme la norme ISO 27001.
 
-
+3. Actuellement, les utilisateurs (*et leur certificat*) pour le VPN sont créés manuellement. Il pourrait être intéressant d'automatiser ce processus lorsqu'un médecin rentre dans l'entreprise.
