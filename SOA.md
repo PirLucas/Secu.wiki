@@ -5,7 +5,7 @@ nameserver 10.0.15.254
 
 ### Fichier named.conf
 
-```
+```bash
 // This is the primary configuration file for the BIND DNS server named.
 //
 // Please read /usr/share/doc/bind9/README.Debian.gz for information on the 
