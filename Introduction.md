@@ -2,14 +2,17 @@
 
 L'objectif de ce projet est de mettre un place un réseau complet afin qu'il soit fonctionnel et sécurisé selon les connaissances acquises en cours.
 
-Ce réseau comprendra:
+Ce réseau devra comprendre:
 
-* Plein
-* De
-* Trucs
-* 
-* 
-* 
+* Un serveur SFTP interne, accessible aux médecins et secrétaires
+* Un serveur SFTP externe, accessible aux éventuels client externes
+* Un serveur web interne, accessible aux médecins et secrétaires
+* Un serveur web externe, accessible à tous via internet
+* Un résolveur public, permettant à internet d'accéder au serveur web via le nom de domaine
+* Un résolveur interne, permettant aux médecins et secrétaires d'accéder aux machines internes via nom de domaine
+* Une base de donnée interne, utilisée par le serveur web interne
+* Une base de donnée externe, utilisée par le serveur web externe
+* Un active directory, faisant office de DHCP pour médecins et secrétaires
 
 
 # Schéma final
