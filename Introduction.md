@@ -20,7 +20,7 @@ Lucas: Schéma, diagramme de flux et configuration globale des firewalls
 
 Simon: Sous-réseaux Médecins et Acceuil
 
-Carlos: DMZ
+Carlos: DMZ (Serveur web Externe, DB Externe, SFTP Externe, SOA)
 
 Mounir: Zone serveur
 
