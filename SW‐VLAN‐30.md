@@ -1,11 +1,10 @@
-```
-!
-! Last configuration change at 02:39:22 UTC Sun Dec 17 2023
+```!
+! Last configuration change at 21:45:15 UTC Mon Dec 18 2023
 !
 version 15.2
 service timestamps debug datetime msec
 service timestamps log datetime msec
-no service password-encryption
+service password-encryption
 service compress-config
 !
 hostname SW-VLAN-30
@@ -14,13 +13,14 @@ boot-start-marker
 boot-end-marker
 !
 !
+enable secret 5 $1$b8VC$WCe0/xI67XSF4voo2aoDp.
 !
 no aaa new-model
 !
 !
 !
-!
 !         
+!
 !
 !
 !
@@ -42,8 +42,8 @@ spanning-tree extend system-id
 !
 !
 !
-!
 !         
+!
 !
 !
 interface GigabitEthernet0/0
@@ -65,7 +65,7 @@ interface GigabitEthernet0/3
  switchport access vlan 30
  switchport mode access
  negotiation auto
-!
+!         
 interface GigabitEthernet1/0
  negotiation auto
 !
@@ -89,7 +89,7 @@ interface GigabitEthernet2/2
 !
 interface GigabitEthernet2/3
  negotiation auto
-!         
+!
 interface GigabitEthernet3/0
  negotiation auto
 !
@@ -112,7 +112,7 @@ ip http server
 !
 ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
 ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
-!         
+!
 !
 !
 !
@@ -149,10 +149,13 @@ banner login ^C
 **************************************************************************^C
 !
 line con 0
+ password 7 151F0E080D3E2E2720
+ logging synchronous
+ login
 line aux 0
 line vty 0 4
  login
 !
 !
-end
+end   
 ```
