@@ -34,3 +34,7 @@ Mais le WPA3 n'est pas encore majoritairement adopté et les appareils plus anci
 ## 5. Identifiants et mots de passes:
 
 Nous n'avons pas eu le temps de modifier les identifiants et mots de passes de tout les services du système.
+
+## 6. SFTP et le port 22
+
+Nous avons réalisé trop tard que l'ouverture du port 22, requise pour les serveurs SFTP, constitue un risque important, car cela facilite la prise de contrôle du serveur. Les serveurs SFTP devraient donc idéalement être isolés des autres serveurs des réseaux qu'ils fréquentent
