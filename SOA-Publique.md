@@ -6,7 +6,7 @@
 Ce qu'on a fait pour la config c'est d'abord de mettre sur le fichier ```/etc/resolv.conf``` l'IP de l'interface connectée sur le firewall.
 
 
-```linux
+```bash
 nameserver 10.0.15.254
 ```
 
