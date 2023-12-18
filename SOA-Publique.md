@@ -1,8 +1,8 @@
 ## Considérations importantes
+- La DMZ a été créée dans le sous-réseau 10.0.15.0/24.
 
 Ce qu'on a fait pour la configuration c'est d'abord mettre sur le fichier ```/etc/resolv.conf``` l'IP de l'interface connectée sur le firewall.
 
-La DMZ a été créée dans le sous-réseau 10.0.15.0/24.
 
 
 ```bash
