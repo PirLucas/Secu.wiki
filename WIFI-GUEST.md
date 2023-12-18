@@ -25,9 +25,21 @@ Les améliorations par rapport à WP2 dans notre cas d'utilisation sont :
   - **Protection contre les attaques** : WPA3 corrige certaines vulnérabilités et faiblesses de sécurité trouvées dans WPA2, notamment la vulnérabilité 
     KRACK (Key Reinstallation Attack). 
     L'attaque KRACK utilise une vulnérabilité dans la réinstallation forcée des clés de négociation pour le chiffrement des communications entre 
-    terminaux et access point wifi en WPA2. Permettant à l'attaquant de faire du man in the middle en interceptant le traffic.
+    terminaux et access point wifi en WPA2. Permettant à l'attaquant de faire du man in the middle en interceptant le trafic.
 ## Chiffrement
 
 **AES « Advanced Encryption Standard »**  pour le chiffrement entre périphérique client et les AP. Vu que l'on utilise WPA3, AES est intégrer dans le protocole GCMP « Galois/Counter Mode Protocol ».
 
 ## Explication config
+
+Deux règles sont crées dans le firewall 1 pour gérer le traffic du wifi guest : 
+
+  1. Une règle sur l'interface du firewall connectée au sous-réseau du wifi guest qui laisse passer tous ce qui ne concerne pas notre réseau utilisant 
+    des addresses privées dans le 10.0.0.0/16 . Ce qui permet de laisser que les requêtes avec une destination hors de notre réseau ou en d'autre termes, 
+    Internet.
+    ![image](https://github.com/PirLucas/Secu/assets/93075494/3e615730-8661-41af-acd8-8ca700591f55)
+  2. Une règle NAT pour nater les addresses ip des machines du sous-réseau Wifi guest pour que le trafic sortant semble provenir de l'adresse IP de notre 
+    pare-feu.
+    ![image](https://github.com/PirLucas/Secu/assets/93075494/6629f5ef-cbbd-4db3-a55b-60f930f7fc4d)
+
+
