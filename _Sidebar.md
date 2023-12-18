@@ -1,4 +1,4 @@
-- [Home Sweet Home](https://github.com/PirLucas/Secu/wiki)
+- [Introduction](https://github.com/PirLucas/Secu/wiki)
 - Configs :
    - Firewalls :
       - [FW-01](https://github.com/PirLucas/Secu/wiki/Config-FW%E2%80%9001)
