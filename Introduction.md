@@ -24,4 +24,4 @@ Carlos: DMZ
 
 Mounir: Zone serveur
 
-Antoine: Wifi et SFTP
+Antoine: Wifi et SFTP interne
