@@ -2,6 +2,8 @@
 
 Ce qu'on a fait pour la configuration c'est d'abord mettre sur le fichier ```/etc/resolv.conf``` l'IP de l'interface connectée sur le firewall.
 
+La DMZ a été créée dans le sous-réseau 10.0.15.0/24.
+
 
 ```bash
 nameserver 10.0.15.254
@@ -10,20 +12,7 @@ On est parti sur cette solution car le DNS Resolver se trouve sur le Firewall. I
 
 ### Fichier named.conf de base
 
-Le fichier named.conf est modulaire, la configuration et les zones sont dans des fichiers séparés.
-```
-// This is the primary configuration file for the BIND DNS server named.
-//
-// Please read /usr/share/doc/bind9/README.Debian.gz for information on the 
-// structure of BIND configuration files in Debian, *BEFORE* you customize 
-// this configuration file.
-//
-// If you are just adding zones, please do that in /etc/bind/named.conf.local
-
-include "/etc/bind/named.conf.options";
-include "/etc/bind/named.conf.local";
-include "/etc/bind/named.conf.default-zones";
-```
+Le fichier named.conf est modulaire, la configuration et les zones sont dans des fichiers séparés. La zone a été créée dans ```/etc/bind/named.conf.default-zones```. La zone s'appelle ``` meditechbelgica.be.zone ```. Dnas cette zone on a défini que notre soa se trouve dans
 
 <details>
 <summary>
