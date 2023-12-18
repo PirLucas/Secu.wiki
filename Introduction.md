@@ -2,6 +2,14 @@
 
 L'objectif de ce projet est de mettre un place un réseau complet afin qu'il soit fonctionnel et sécurisé selon les connaissances acquises en cours.
 
+Ce réseau comprendra:
+*
+* 
+* 
+* 
+* 
+* 
+
 # Roles de chacun
 
 Lucas: Schéma, diagramme de flux et configuration globale des firewalls
