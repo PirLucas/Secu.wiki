@@ -1,26 +1,26 @@
-```
-!
-! Last configuration change at 02:40:43 UTC Sun Dec 17 2023
+```!
+! Last configuration change at 21:43:16 UTC Mon Dec 18 2023
 !
 version 15.2
 service timestamps debug datetime msec
 service timestamps log datetime msec
-no service password-encryption
+service password-encryption
 service compress-config
 !
-hostname SW-VLAN-20
+hostname SW-VLAN-20-30
 !
 boot-start-marker
 boot-end-marker
 !
 !
+enable secret 5 $1$pJh0$fUhGYogrb536cHzA.5AWC.
 !
 no aaa new-model
 !
 !
 !
-!
 !         
+!
 !
 !
 !
@@ -42,13 +42,13 @@ spanning-tree extend system-id
 !
 !
 !
-!
 !         
 !
 !
+!
 interface GigabitEthernet0/0
- switchport access vlan 20
- switchport mode access
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
  negotiation auto
 !
 interface GigabitEthernet0/1
@@ -57,8 +57,8 @@ interface GigabitEthernet0/1
  negotiation auto
 !
 interface GigabitEthernet0/2
- switchport access vlan 20
- switchport mode access
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
  negotiation auto
 !
 interface GigabitEthernet0/3
@@ -66,7 +66,7 @@ interface GigabitEthernet0/3
 !
 interface GigabitEthernet1/0
  negotiation auto
-!         
+!
 interface GigabitEthernet1/1
  negotiation auto
 !
@@ -111,7 +111,7 @@ ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
 !
 !
 !
-!
+!         
 control-plane
 !
 banner exec ^C
@@ -143,6 +143,9 @@ banner login ^C
 **************************************************************************^C
 !
 line con 0
+ password 7 082C494A000D00141A
+ logging synchronous
+ login
 line aux 0
 line vty 0 4
  login
