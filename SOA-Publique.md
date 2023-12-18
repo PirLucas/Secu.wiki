@@ -74,11 +74,7 @@ www	IN	A	10.0.15.2
 
 </details>
 
-<details>
-<summary>
-named.conf
-</summary>
-
+### named.conf
 ```
 // This is the primary configuration file for the BIND DNS server named.
 //
@@ -93,7 +89,6 @@ include "/etc/bind/named.conf.local";
 include "/etc/bind/named.conf.default-zones";
 ```
 
-</details>
 
 <details>
 <summary>
