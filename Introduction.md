@@ -3,9 +3,10 @@
 L'objectif de ce projet est de mettre un place un réseau complet afin qu'il soit fonctionnel et sécurisé selon les connaissances acquises en cours.
 
 Ce réseau comprendra:
-*
-* 
-* 
+
+* Plein
+* De
+* Trucs
 * 
 * 
 * 
