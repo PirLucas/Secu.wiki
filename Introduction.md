@@ -11,6 +11,9 @@ Ce réseau comprendra:
 * 
 * 
 
+
+# Schéma final
+
 # Roles de chacun
 
 Lucas: Schéma, diagramme de flux et configuration globale des firewalls
