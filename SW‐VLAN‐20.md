@@ -1,11 +1,10 @@
-```
-!
-! Last configuration change at 20:59:41 UTC Mon Dec 18 2023
+```!
+! Last configuration change at 21:40:23 UTC Mon Dec 18 2023
 !
 version 15.2
 service timestamps debug datetime msec
 service timestamps log datetime msec
-no service password-encryption
+service password-encryption
 service compress-config
 !
 hostname SW-VLAN-20
@@ -14,13 +13,40 @@ boot-start-marker
 boot-end-marker
 !
 !
+enable secret 5 $1$0Nvj$Ey2euowD/NKfZsouoItps1
 !
 no aaa new-model
 !
 !
 !
+          
+SW-VLAN-20#show run
+Building configuration...
+
+Current configuration : 3677 bytes
+!
+! Last configuration change at 21:40:23 UTC Mon Dec 18 2023
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+service compress-config
+!
+hostname SW-VLAN-20
+!
+boot-start-marker
+boot-end-marker
+!
+!
+enable secret 5 $1$0Nvj$Ey2euowD/NKfZsouoItps1
+!
+no aaa new-model
+!
+!
 !
 !         
+!
 !
 !
 !
@@ -42,8 +68,8 @@ spanning-tree extend system-id
 !
 !
 !
-!
 !         
+!
 !
 !
 interface GigabitEthernet0/0
@@ -65,8 +91,10 @@ interface GigabitEthernet0/3
  switchport access vlan 20
  switchport mode access
  negotiation auto
-!
+!         
 interface GigabitEthernet1/0
+ switchport access vlan 20
+ switchport mode access
  negotiation auto
 !
 interface GigabitEthernet1/1
@@ -86,10 +114,10 @@ interface GigabitEthernet2/1
 !
 interface GigabitEthernet2/2
  negotiation auto
-!
+!         
 interface GigabitEthernet2/3
  negotiation auto
-!         
+!
 interface GigabitEthernet3/0
  negotiation auto
 !
@@ -109,10 +137,10 @@ ip http server
 ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
 ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
 !
-!
-!
-!
 !         
+!
+!
+!
 !
 control-plane
 !
@@ -145,6 +173,9 @@ banner login ^C
 **************************************************************************^C
 !
 line con 0
+ password 7 011E0300521F030C29
+ logging synchronous
+ login
 line aux 0
 line vty 0 4
  login
