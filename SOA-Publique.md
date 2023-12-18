@@ -8,7 +8,22 @@ nameserver 10.0.15.254
 ```
 On est parti sur cette solution car le DNS Resolver se trouve sur le Firewall. Il est configuré pour écouter les requêtes à partir de n'importe quelle interface. C'est-a-dire, son mode de fonctionnement c'est (Si on connecte un pc et oon envoie une requête vers le site web *srv-web-dmz* dans le sous-réseau)
 
+### Fichier named.conf de base
 
+Le fichier named.conf est modulaire, la configuration et les zones sont dans des fichiers séparés.
+```
+// This is the primary configuration file for the BIND DNS server named.
+//
+// Please read /usr/share/doc/bind9/README.Debian.gz for information on the 
+// structure of BIND configuration files in Debian, *BEFORE* you customize 
+// this configuration file.
+//
+// If you are just adding zones, please do that in /etc/bind/named.conf.local
+
+include "/etc/bind/named.conf.options";
+include "/etc/bind/named.conf.local";
+include "/etc/bind/named.conf.default-zones";
+```
 
 <details>
 <summary>
@@ -74,20 +89,7 @@ www	IN	A	10.0.15.2
 
 </details>
 
-### named.conf
-```
-// This is the primary configuration file for the BIND DNS server named.
-//
-// Please read /usr/share/doc/bind9/README.Debian.gz for information on the 
-// structure of BIND configuration files in Debian, *BEFORE* you customize 
-// this configuration file.
-//
-// If you are just adding zones, please do that in /etc/bind/named.conf.local
 
-include "/etc/bind/named.conf.options";
-include "/etc/bind/named.conf.local";
-include "/etc/bind/named.conf.default-zones";
-```
 
 
 <details>
