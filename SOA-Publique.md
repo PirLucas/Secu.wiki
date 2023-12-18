@@ -5,15 +5,10 @@
 
 Ce qu'on a fait pour la config c'est d'abord de mettre sur le fichier ```/etc/resolv.conf``` l'IP de l'interface connectée sur le firewall.
 
-<details>
-<summary>
-Pour resolv.conf
-</summary>
 
-```
+```linux
 nameserver 10.0.15.254
 ```
-</details>
 
 
 Le firewall est configuré pour écouter les requêtes à partir de n'importe quelle interface
