@@ -20,7 +20,7 @@ include "/etc/bind/named.conf.default-zones";
 ```
 
 
-meditechbelgica.be.zone
+### meditechbelgica.be.zone
 ```
 $TTL 86400
 @	IN	SOA	soa.meditechbelgica.be. admin.meditechbelgica.be. (
@@ -41,7 +41,7 @@ soa	IN	A	10.0.15.100 ; IP of DNS/SOA
 www	IN	A	10.0.15.2
 ```
 
-named.com-default.zones
+### named.com-default.zones
 ```
 zone "meditechbelgica.be" IN {
 	type master;
@@ -50,7 +50,7 @@ zone "meditechbelgica.be" IN {
 	notify no;
 };
 ```
-named.conf.options
+### named.conf.options
 ```
 options {
 	directory "/var/cache/bind";
