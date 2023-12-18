@@ -1,0 +1,15 @@
+# Introduction
+
+L'objectif de ce projet est de mettre un place un réseau complet afin qu'il soit fonctionnel et sécurisé selon les connaissances acquises en cours.
+
+# Roles de chacun
+
+Lucas: Schéma, diagramme de flux et configuration globale des firewalls
+
+Simon: Sous-réseaux Médecins et Acceuil
+
+Carlos: DMZ
+
+Mounir: Zone serveur
+
+Antoine: Wifi et SFTP
