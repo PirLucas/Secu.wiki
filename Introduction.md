@@ -14,6 +14,9 @@ Ce réseau comprendra:
 
 # Schéma final
 
+![image](https://github.com/PirLucas/Secu/assets/93054207/2247b280-d68c-48f4-97fc-0e64081f81ec)
+
+
 # Roles de chacun
 
 Lucas: Schéma, diagramme de flux et configuration globale des firewalls
