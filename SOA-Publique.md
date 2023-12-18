@@ -12,7 +12,7 @@ On est parti sur cette solution car le DNS Resolver se trouve sur le Firewall. I
 
 ### Fichier named.conf de base
 
-Le fichier named.conf est modulaire, la configuration et les zones sont dans des fichiers séparés. La zone a été créée dans ```/etc/bind/named.conf.default-zones```. La zone s'appelle ``` meditechbelgica.be.zone ```. Dnas cette zone on a défini que notre soa se trouve dans
+Le fichier named.conf est modulaire, la configuration et les zones sont dans des fichiers séparés. La zone a été créée dans ```/etc/bind/named.conf.default-zones```. La zone s'appelle ``` meditechbelgica.be.zone ```. Dans cette zone on a défini que notre soa se trouve dans
 
 <details>
 <summary>
