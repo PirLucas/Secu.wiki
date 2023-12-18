@@ -27,3 +27,4 @@
 
 - [Faiblesses](https://github.com/PirLucas/Secu/wiki/Faiblesses)
 - [Points d'Améliorations](https://github.com/PirLucas/Secu/wiki/Points-d'am%C3%A9liorations)
+- [Conclusion](https://github.com/PirLucas/Secu/wiki/Conclusion)
