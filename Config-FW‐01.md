@@ -1,5 +1,3 @@
-# Config :
-
 ```xml
 <?xml version="1.0"?>
 <pfsense>
@@ -8,7 +6,7 @@
 	<system>
 		<optimization>normal</optimization>
 		<hostname>FW-01</hostname>
-		<domain>formation.lab</domain>
+		<domain>meditechbelgica.be</domain>
 		<group>
 			<name>all</name>
 			<description><![CDATA[All Users]]></description>
@@ -61,10 +59,12 @@
 		<already_run_config_upgrade></already_run_config_upgrade>
 		<timezone>Etc/UTC</timezone>
 		<language>en_US</language>
-		<dnsserver>8.8.8.8</dnsserver>
-		<dnsserver>1.1.1.1</dnsserver>
 		<dns1gw>none</dns1gw>
 		<dns2gw>none</dns2gw>
+		<dnsserver>8.8.8.8</dnsserver>
+		<dnsserver>1.1.1.1</dnsserver>
+		<dnsserver>10.0.15.100</dnsserver>
+		<dns3gw>none</dns3gw>
 	</system>
 	<interfaces>
 		<wan>
@@ -118,11 +118,11 @@
 			<subnet>30</subnet>
 		</opt2>
 		<opt3>
-			<descr><![CDATA[openvpn_client]]></descr>
+			<descr><![CDATA[Em5_wifiguest]]></descr>
 			<if>em5</if>
 			<enable></enable>
 			<spoofmac></spoofmac>
-			<ipaddr>10.0.45.254</ipaddr>
+			<ipaddr>10.0.11.249</ipaddr>
 			<subnet>30</subnet>
 		</opt3>
 		<opt4>
@@ -159,6 +159,11 @@
 			<network>10.0.30.0/24</network>
 			<gateway>FW02_em0</gateway>
 			<descr></descr>
+		</route>
+		<route>
+			<network>10.0.58.0/24</network>
+			<gateway>FW02_em0</gateway>
+			<descr><![CDATA[to vpn subnet]]></descr>
 		</route>
 	</staticroutes>
 	<dhcpd>
@@ -238,8 +243,81 @@
 					<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 				</created>
 			</rule>
+			<rule>
+				<source>
+					<network>opt3</network>
+				</source>
+				<sourceport></sourceport>
+				<descr><![CDATA[NAT wifi guest client vers internet]]></descr>
+				<target>wanip</target>
+				<target_subnet></target_subnet>
+				<interface>wan</interface>
+				<poolopts></poolopts>
+				<source_hash_key></source_hash_key>
+				<ipprotocol>inet</ipprotocol>
+				<destination>
+					<network>10.0.0.0/16</network>
+					<not></not>
+				</destination>
+				<created>
+					<time>1702839531</time>
+					<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+				</created>
+				<updated>
+					<time>1702839584</time>
+					<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+				</updated>
+			</rule>
 		</outbound>
 		<separator></separator>
+		<rule>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<network>wanip</network>
+				<port>443</port>
+			</destination>
+			<ipprotocol>inet</ipprotocol>
+			<protocol>tcp</protocol>
+			<target>10.0.15.2</target>
+			<local-port>443</local-port>
+			<interface>wan</interface>
+			<descr><![CDATA[internet vers https web server]]></descr>
+			<associated-rule-id></associated-rule-id>
+			<created>
+				<time>1702751483</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</created>
+			<updated>
+				<time>1702894963</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<network>wanip</network>
+				<port>22</port>
+			</destination>
+			<ipprotocol>inet</ipprotocol>
+			<protocol>tcp</protocol>
+			<target>10.0.15.1</target>
+			<local-port>22</local-port>
+			<interface>wan</interface>
+			<descr><![CDATA[Internet to sftp]]></descr>
+			<associated-rule-id>nat_657f66332de5b1.13322902</associated-rule-id>
+			<created>
+				<time>1702848051</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</created>
+			<updated>
+				<time>1702849068</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</updated>
+		</rule>
 		<rule>
 			<source>
 				<any></any>
@@ -254,15 +332,15 @@
 			<local-port>80</local-port>
 			<interface>wan</interface>
 			<descr><![CDATA[Internet vers http]]></descr>
-			<associated-rule-id>nat_657e2d2de28a86.24301302</associated-rule-id>
-			<updated>
-				<time>1702767917</time>
-				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
-			</updated>
+			<associated-rule-id></associated-rule-id>
 			<created>
 				<time>1702767917</time>
 				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 			</created>
+			<updated>
+				<time>1702938826</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</updated>
 		</rule>
 		<rule>
 			<source>
@@ -294,30 +372,6 @@
 			</source>
 			<destination>
 				<network>wanip</network>
-				<port>443</port>
-			</destination>
-			<ipprotocol>inet</ipprotocol>
-			<protocol>tcp</protocol>
-			<target>10.0.15.2</target>
-			<local-port>443</local-port>
-			<interface>wan</interface>
-			<descr><![CDATA[internet vers https web server]]></descr>
-			<associated-rule-id></associated-rule-id>
-			<updated>
-				<time>1702751483</time>
-				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
-			</updated>
-			<created>
-				<time>1702751483</time>
-				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
-			</created>
-		</rule>
-		<rule>
-			<source>
-				<any></any>
-			</source>
-			<destination>
-				<network>wanip</network>
 				<port>1194</port>
 			</destination>
 			<ipprotocol>inet</ipprotocol>
@@ -338,138 +392,6 @@
 		</rule>
 	</nat>
 	<filter>
-		<rule>
-			<id></id>
-			<tracker>1702753689</tracker>
-			<type>pass</type>
-			<interface>wan</interface>
-			<ipprotocol>inet</ipprotocol>
-			<tag></tag>
-			<tagged></tagged>
-			<max></max>
-			<max-src-nodes></max-src-nodes>
-			<max-src-conn></max-src-conn>
-			<max-src-states></max-src-states>
-			<statetimeout></statetimeout>
-			<statetype><![CDATA[keep state]]></statetype>
-			<os></os>
-			<protocol>tcp/udp</protocol>
-			<source>
-				<any></any>
-			</source>
-			<destination>
-				<address>10.0.15.100</address>
-				<port>53</port>
-			</destination>
-			<descr><![CDATA[internet vers soa public]]></descr>
-			<updated>
-				<time>1702753689</time>
-				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
-			</updated>
-			<created>
-				<time>1702753689</time>
-				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
-			</created>
-		</rule>
-		<rule>
-			<id></id>
-			<tracker>1702748432</tracker>
-			<type>pass</type>
-			<interface>wan</interface>
-			<ipprotocol>inet</ipprotocol>
-			<tag></tag>
-			<tagged></tagged>
-			<max></max>
-			<max-src-nodes></max-src-nodes>
-			<max-src-conn></max-src-conn>
-			<max-src-states></max-src-states>
-			<statetimeout></statetimeout>
-			<statetype><![CDATA[keep state]]></statetype>
-			<os></os>
-			<protocol>tcp</protocol>
-			<source>
-				<any></any>
-			</source>
-			<destination>
-				<address>10.0.15.1</address>
-				<port>22</port>
-			</destination>
-			<descr><![CDATA[internet vers sftp]]></descr>
-			<updated>
-				<time>1702748432</time>
-				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
-			</updated>
-			<created>
-				<time>1702748432</time>
-				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
-			</created>
-		</rule>
-		<rule>
-			<id></id>
-			<tracker>1702746335</tracker>
-			<type>pass</type>
-			<interface>wan</interface>
-			<ipprotocol>inet</ipprotocol>
-			<tag></tag>
-			<tagged></tagged>
-			<max></max>
-			<max-src-nodes></max-src-nodes>
-			<max-src-conn></max-src-conn>
-			<max-src-states></max-src-states>
-			<statetimeout></statetimeout>
-			<statetype><![CDATA[keep state]]></statetype>
-			<os></os>
-			<protocol>tcp</protocol>
-			<source>
-				<any></any>
-			</source>
-			<destination>
-				<address>10.0.15.2</address>
-				<port>443</port>
-			</destination>
-			<descr><![CDATA[INTERNET TO WEBSERVER]]></descr>
-			<created>
-				<time>1702746335</time>
-				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
-			</created>
-			<updated>
-				<time>1702768232</time>
-				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
-			</updated>
-		</rule>
-		<rule>
-			<id></id>
-			<tracker>1702687321</tracker>
-			<type>pass</type>
-			<interface>wan</interface>
-			<ipprotocol>inet</ipprotocol>
-			<tag></tag>
-			<tagged></tagged>
-			<max></max>
-			<max-src-nodes></max-src-nodes>
-			<max-src-conn></max-src-conn>
-			<max-src-states></max-src-states>
-			<statetimeout></statetimeout>
-			<statetype><![CDATA[keep state]]></statetype>
-			<os></os>
-			<protocol>udp</protocol>
-			<source>
-				<any></any>
-			</source>
-			<destination>
-				<any></any>
-				<port>1194</port>
-			</destination>
-			<descr><![CDATA[de Internet vers OpenVPN]]></descr>
-			<updated>
-				<time>1702687321</time>
-				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
-			</updated>
-			<created>
-				<time>1702687321</time>
-				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
-			</created>
-		</rule>
 		<rule>
 			<id></id>
 			<tracker>1702564175</tracker>
@@ -505,6 +427,198 @@
 		</rule>
 		<rule>
 			<id></id>
+			<tracker>1702887647</tracker>
+			<type>block</type>
+			<interface>wan</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tag></tag>
+			<tagged></tagged>
+			<max></max>
+			<max-src-nodes></max-src-nodes>
+			<max-src-conn></max-src-conn>
+			<max-src-states></max-src-states>
+			<statetimeout></statetimeout>
+			<statetype><![CDATA[keep state]]></statetype>
+			<os></os>
+			<source>
+				<address>10.0.0.0/8</address>
+			</source>
+			<destination>
+				<any></any>
+			</destination>
+			<log></log>
+			<descr></descr>
+			<created>
+				<time>1702887647</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</created>
+			<updated>
+				<time>1702887725</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<id></id>
+			<tracker>1702887713</tracker>
+			<type>block</type>
+			<interface>wan</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tag></tag>
+			<tagged></tagged>
+			<max></max>
+			<max-src-nodes></max-src-nodes>
+			<max-src-conn></max-src-conn>
+			<max-src-states></max-src-states>
+			<statetimeout></statetimeout>
+			<statetype><![CDATA[keep state]]></statetype>
+			<os></os>
+			<source>
+				<address>172.16.0.0/16</address>
+			</source>
+			<destination>
+				<any></any>
+			</destination>
+			<log></log>
+			<descr></descr>
+			<updated>
+				<time>1702887713</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</updated>
+			<created>
+				<time>1702887713</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</created>
+		</rule>
+		<rule>
+			<id></id>
+			<tracker>1702887803</tracker>
+			<type>block</type>
+			<interface>wan</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tag></tag>
+			<tagged></tagged>
+			<max></max>
+			<max-src-nodes></max-src-nodes>
+			<max-src-conn></max-src-conn>
+			<max-src-states></max-src-states>
+			<statetimeout></statetimeout>
+			<statetype><![CDATA[keep state]]></statetype>
+			<os></os>
+			<source>
+				<address>127.0.0.0/8</address>
+			</source>
+			<destination>
+				<any></any>
+			</destination>
+			<log></log>
+			<descr></descr>
+			<updated>
+				<time>1702887803</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</updated>
+			<created>
+				<time>1702887803</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</created>
+		</rule>
+		<rule>
+			<id></id>
+			<tracker>1702887817</tracker>
+			<type>block</type>
+			<interface>wan</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tag></tag>
+			<tagged></tagged>
+			<max></max>
+			<max-src-nodes></max-src-nodes>
+			<max-src-conn></max-src-conn>
+			<max-src-states></max-src-states>
+			<statetimeout></statetimeout>
+			<statetype><![CDATA[keep state]]></statetype>
+			<os></os>
+			<source>
+				<address>0.0.0.0</address>
+			</source>
+			<destination>
+				<any></any>
+			</destination>
+			<log></log>
+			<descr></descr>
+			<updated>
+				<time>1702887817</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</updated>
+			<created>
+				<time>1702887817</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</created>
+		</rule>
+		<rule>
+			<id></id>
+			<tracker>1702887829</tracker>
+			<type>block</type>
+			<interface>wan</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tag></tag>
+			<tagged></tagged>
+			<max></max>
+			<max-src-nodes></max-src-nodes>
+			<max-src-conn></max-src-conn>
+			<max-src-states></max-src-states>
+			<statetimeout></statetimeout>
+			<statetype><![CDATA[keep state]]></statetype>
+			<os></os>
+			<source>
+				<address>255.255.255.255</address>
+			</source>
+			<destination>
+				<any></any>
+			</destination>
+			<log></log>
+			<descr></descr>
+			<updated>
+				<time>1702887829</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</updated>
+			<created>
+				<time>1702887829</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</created>
+		</rule>
+		<rule>
+			<id></id>
+			<tracker>1702887882</tracker>
+			<type>block</type>
+			<interface>wan</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tag></tag>
+			<tagged></tagged>
+			<max></max>
+			<max-src-nodes></max-src-nodes>
+			<max-src-conn></max-src-conn>
+			<max-src-states></max-src-states>
+			<statetimeout></statetimeout>
+			<statetype><![CDATA[keep state]]></statetype>
+			<os></os>
+			<source>
+				<address>240.0.0.0/8</address>
+			</source>
+			<destination>
+				<any></any>
+			</destination>
+			<log></log>
+			<descr></descr>
+			<updated>
+				<time>1702887882</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</updated>
+			<created>
+				<time>1702887882</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</created>
+		</rule>
+		<rule>
+			<id></id>
 			<tracker>1701263201</tracker>
 			<type>pass</type>
 			<interface>wan</interface>
@@ -534,6 +648,76 @@
 				<time>1701263201</time>
 				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 			</created>
+			<disabled></disabled>
+		</rule>
+		<rule>
+			<id></id>
+			<tracker>1702813317</tracker>
+			<type>pass</type>
+			<interface>wan</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tag></tag>
+			<tagged></tagged>
+			<max></max>
+			<max-src-nodes></max-src-nodes>
+			<max-src-conn></max-src-conn>
+			<max-src-states></max-src-states>
+			<statetimeout></statetimeout>
+			<statetype><![CDATA[keep state]]></statetype>
+			<os></os>
+			<protocol>tcp</protocol>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<address>10.0.15.2</address>
+				<port>443</port>
+			</destination>
+			<log></log>
+			<descr><![CDATA[Internet to DMZ web https]]></descr>
+			<created>
+				<time>1702813317</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</created>
+			<updated>
+				<time>1702895075</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<id></id>
+			<tracker>1702848051</tracker>
+			<type>pass</type>
+			<interface>wan</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tag></tag>
+			<tagged></tagged>
+			<max></max>
+			<max-src-nodes></max-src-nodes>
+			<max-src-conn></max-src-conn>
+			<max-src-states></max-src-states>
+			<statetimeout></statetimeout>
+			<statetype><![CDATA[keep state]]></statetype>
+			<os></os>
+			<protocol>tcp</protocol>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<address>10.0.15.1</address>
+				<port>22</port>
+			</destination>
+			<log></log>
+			<descr><![CDATA[NAT Internet to sftp]]></descr>
+			<associated-rule-id>nat_657f66332de5b1.13322902</associated-rule-id>
+			<created>
+				<time>1702848051</time>
+				<username><![CDATA[NAT Port Forward]]></username>
+			</created>
+			<updated>
+				<time>1702895063</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</updated>
 		</rule>
 		<rule>
 			<source>
@@ -556,7 +740,7 @@
 		</rule>
 		<rule>
 			<id></id>
-			<tracker>1702767917</tracker>
+			<tracker>1702687321</tracker>
 			<type>pass</type>
 			<interface>wan</interface>
 			<ipprotocol>inet</ipprotocol>
@@ -569,63 +753,29 @@
 			<statetimeout></statetimeout>
 			<statetype><![CDATA[keep state]]></statetype>
 			<os></os>
-			<protocol>tcp</protocol>
+			<protocol>udp</protocol>
 			<source>
 				<any></any>
 			</source>
 			<destination>
-				<address>10.0.15.2</address>
-				<port>80</port>
+				<network>wanip</network>
+				<port>1194</port>
 			</destination>
-			<descr><![CDATA[NAT Internet vers http]]></descr>
-			<associated-rule-id>nat_657e2d2de28a86.24301302</associated-rule-id>
+			<descr><![CDATA[de Internet vers OpenVPN]]></descr>
 			<created>
-				<time>1702767917</time>
-				<username><![CDATA[NAT Port Forward]]></username>
+				<time>1702687321</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 			</created>
 			<updated>
-				<time>1702768000</time>
+				<time>1702833527</time>
 				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 			</updated>
 		</rule>
 		<rule>
 			<id></id>
-			<tracker>1702478855</tracker>
+			<tracker>1702753689</tracker>
 			<type>pass</type>
-			<interface>opt1</interface>
-			<ipprotocol>inet</ipprotocol>
-			<tag></tag>
-			<tagged></tagged>
-			<max></max>
-			<max-src-nodes></max-src-nodes>
-			<max-src-conn></max-src-conn>
-			<max-src-states></max-src-states>
-			<statetimeout></statetimeout>
-			<statetype><![CDATA[keep state]]></statetype>
-			<os></os>
-			<protocol>tcp</protocol>
-			<source>
-				<address>10.0.0.0/16</address>
-			</source>
-			<destination>
-				<any></any>
-				<port>443</port>
-			</destination>
-			<descr><![CDATA[vers internet https]]></descr>
-			<updated>
-				<time>1702478855</time>
-				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
-			</updated>
-			<created>
-				<time>1702478855</time>
-				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
-			</created>
-		</rule>
-		<rule>
-			<id></id>
-			<tracker>1702478822</tracker>
-			<type>pass</type>
-			<interface>opt1</interface>
+			<interface>wan</interface>
 			<ipprotocol>inet</ipprotocol>
 			<tag></tag>
 			<tagged></tagged>
@@ -638,21 +788,55 @@
 			<os></os>
 			<protocol>tcp/udp</protocol>
 			<source>
-				<address>10.0.0.0/16</address>
+				<any></any>
 			</source>
 			<destination>
-				<any></any>
-				<port>80</port>
+				<address>10.0.15.100</address>
+				<port>53</port>
 			</destination>
-			<descr><![CDATA[vers internet http]]></descr>
+			<descr><![CDATA[internet vers soa public]]></descr>
 			<updated>
-				<time>1702478822</time>
+				<time>1702753689</time>
 				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 			</updated>
 			<created>
-				<time>1702478822</time>
+				<time>1702753689</time>
 				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 			</created>
+			<disabled></disabled>
+		</rule>
+		<rule>
+			<id></id>
+			<tracker>1701263160</tracker>
+			<type>pass</type>
+			<interface>opt1</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tag></tag>
+			<tagged></tagged>
+			<max></max>
+			<max-src-nodes></max-src-nodes>
+			<max-src-conn></max-src-conn>
+			<max-src-states></max-src-states>
+			<statetimeout></statetimeout>
+			<statetype><![CDATA[keep state]]></statetype>
+			<os></os>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<any></any>
+			</destination>
+			<log></log>
+			<descr><![CDATA[DEBUG-ALLOW ANY]]></descr>
+			<created>
+				<time>1701263160</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</created>
+			<updated>
+				<time>1701263213</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</updated>
+			<disabled></disabled>
 		</rule>
 		<rule>
 			<id></id>
@@ -801,11 +985,13 @@
 			<statetimeout></statetimeout>
 			<statetype><![CDATA[keep state]]></statetype>
 			<os></os>
+			<protocol>tcp</protocol>
 			<source>
 				<address>10.0.58.0/24</address>
 			</source>
 			<destination>
 				<any></any>
+				<port>443</port>
 			</destination>
 			<descr><![CDATA[de OpenVPN vers Internet]]></descr>
 			<created>
@@ -813,42 +999,9 @@
 				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 			</created>
 			<updated>
-				<time>1702687155</time>
+				<time>1702938270</time>
 				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 			</updated>
-		</rule>
-		<rule>
-			<id></id>
-			<tracker>1701263160</tracker>
-			<type>pass</type>
-			<interface>opt1</interface>
-			<ipprotocol>inet</ipprotocol>
-			<tag></tag>
-			<tagged></tagged>
-			<max></max>
-			<max-src-nodes></max-src-nodes>
-			<max-src-conn></max-src-conn>
-			<max-src-states></max-src-states>
-			<statetimeout></statetimeout>
-			<statetype><![CDATA[keep state]]></statetype>
-			<os></os>
-			<source>
-				<any></any>
-			</source>
-			<destination>
-				<any></any>
-			</destination>
-			<log></log>
-			<descr><![CDATA[DEBUG-ALLOW ANY]]></descr>
-			<created>
-				<time>1701263160</time>
-				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
-			</created>
-			<updated>
-				<time>1701263213</time>
-				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
-			</updated>
-			<disabled></disabled>
 		</rule>
 		<rule>
 			<id></id>
@@ -885,9 +1038,9 @@
 		</rule>
 		<rule>
 			<id></id>
-			<tracker>1701351220</tracker>
+			<tracker>1702938309</tracker>
 			<type>pass</type>
-			<interface>opt2</interface>
+			<interface>opt1</interface>
 			<ipprotocol>inet</ipprotocol>
 			<tag></tag>
 			<tagged></tagged>
@@ -898,26 +1051,27 @@
 			<statetimeout></statetimeout>
 			<statetype><![CDATA[keep state]]></statetype>
 			<os></os>
+			<protocol>tcp</protocol>
 			<source>
-				<any></any>
+				<address>10.0.30.0/24</address>
 			</source>
 			<destination>
 				<any></any>
+				<port>443</port>
 			</destination>
-			<log></log>
-			<descr><![CDATA[DEBUG-ALLOW ANY]]></descr>
+			<descr><![CDATA[Medecins vers internet]]></descr>
 			<updated>
-				<time>1701351220</time>
+				<time>1702938309</time>
 				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 			</updated>
 			<created>
-				<time>1701351220</time>
+				<time>1702938309</time>
 				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 			</created>
 		</rule>
 		<rule>
 			<id></id>
-			<tracker>1702694902</tracker>
+			<tracker>1702838803</tracker>
 			<type>pass</type>
 			<interface>opt3</interface>
 			<ipprotocol>inet</ipprotocol>
@@ -930,86 +1084,23 @@
 			<statetimeout></statetimeout>
 			<statetype><![CDATA[keep state]]></statetype>
 			<os></os>
+			<protocol>tcp</protocol>
 			<source>
-				<any></any>
+				<network>opt3</network>
 			</source>
 			<destination>
-				<any></any>
+				<address>10.0.0.0/16</address>
+				<not></not>
 			</destination>
-			<descr></descr>
-			<updated>
-				<time>1702694902</time>
-				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
-			</updated>
+			<descr><![CDATA[wifi guest vers tout sauf r&eacute;seau hopital (internet)]]></descr>
 			<created>
-				<time>1702694902</time>
+				<time>1702838803</time>
 				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 			</created>
-			<disabled></disabled>
-		</rule>
-		<rule>
-			<id></id>
-			<tracker>1702692576</tracker>
-			<type>pass</type>
-			<interface>opt3</interface>
-			<ipprotocol>inet</ipprotocol>
-			<tag></tag>
-			<tagged></tagged>
-			<max></max>
-			<max-src-nodes></max-src-nodes>
-			<max-src-conn></max-src-conn>
-			<max-src-states></max-src-states>
-			<statetimeout></statetimeout>
-			<statetype><![CDATA[keep state]]></statetype>
-			<os></os>
-			<protocol>udp</protocol>
-			<source>
-				<any></any>
-			</source>
-			<destination>
-				<any></any>
-				<port>1194</port>
-			</destination>
-			<descr><![CDATA[Client OpenVPN vers Serveur OpenVPN]]></descr>
 			<updated>
-				<time>1702692576</time>
+				<time>1702911442</time>
 				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 			</updated>
-			<created>
-				<time>1702692576</time>
-				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
-			</created>
-		</rule>
-		<rule>
-			<id></id>
-			<tracker>1702745927</tracker>
-			<type>pass</type>
-			<interface>opt4</interface>
-			<ipprotocol>inet</ipprotocol>
-			<tag></tag>
-			<tagged></tagged>
-			<max></max>
-			<max-src-nodes></max-src-nodes>
-			<max-src-conn></max-src-conn>
-			<max-src-states></max-src-states>
-			<statetimeout></statetimeout>
-			<statetype><![CDATA[keep state]]></statetype>
-			<os></os>
-			<source>
-				<any></any>
-			</source>
-			<destination>
-				<any></any>
-			</destination>
-			<descr><![CDATA[DEBUG-ALLOW ANY]]></descr>
-			<updated>
-				<time>1702745927</time>
-				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
-			</updated>
-			<created>
-				<time>1702745927</time>
-				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
-			</created>
 		</rule>
 		<rule>
 			<id></id>
@@ -1034,15 +1125,15 @@
 				<address>10.0.14.1</address>
 				<port>3306</port>
 			</destination>
-			<descr></descr>
-			<updated>
-				<time>1702745785</time>
-				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
-			</updated>
+			<descr><![CDATA[Web vers DB]]></descr>
 			<created>
 				<time>1702745785</time>
 				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 			</created>
+			<updated>
+				<time>1702938467</time>
+				<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
+			</updated>
 		</rule>
 		<rule>
 			<id></id>
@@ -1080,7 +1171,20 @@
 		<separator>
 			<lan></lan>
 			<opt1></opt1>
-			<wan></wan>
+			<wan>
+				<sep0>
+					<row>fr1</row>
+					<text><![CDATA[Anti-spoofing]]></text>
+					<color>bg-danger</color>
+					<if>wan</if>
+				</sep0>
+				<sep1>
+					<row>fr7</row>
+					<text><![CDATA[Allowed flow]]></text>
+					<color>bg-info</color>
+					<if>wan</if>
+				</sep1>
+			</wan>
 			<opt2></opt2>
 			<opt3></opt3>
 			<opt4></opt4>
@@ -1192,14 +1296,18 @@
 	<widgets>
 		<sequence>system_information:col1:open:0,disks:col1:open:0,netgate_services_and_support:col2:open:0,interfaces:col2:open:0,log:col2:open:0</sequence>
 		<period>10</period>
+		<log-0>
+			<descr><![CDATA[Firewall Logs]]></descr>
+			<filterlogentriesinterval>1</filterlogentriesinterval>
+		</log-0>
 	</widgets>
 	<openvpn></openvpn>
 	<dnshaper></dnshaper>
 	<unbound>
 		<enable></enable>
 		<dnssec></dnssec>
-		<active_interface></active_interface>
-		<outgoing_interface></outgoing_interface>
+		<active_interface>all</active_interface>
+		<outgoing_interface>all</outgoing_interface>
 		<custom_options></custom_options>
 		<hideidentity></hideidentity>
 		<hideversion></hideversion>
@@ -1210,6 +1318,18 @@
 			<descr></descr>
 			<tls_hostname></tls_hostname>
 		</domainoverrides>
+		<port></port>
+		<tlsport></tlsport>
+		<sslcertref>6566089bc12eb</sslcertref>
+		<forwarding></forwarding>
+		<system_domain_local_zone_type>transparent</system_domain_local_zone_type>
+		<hosts>
+			<host>www</host>
+			<domain>meditechbelgica.be</domain>
+			<ip>10.0.15.2</ip>
+			<descr><![CDATA[Web server DMZ]]></descr>
+			<aliases></aliases>
+		</hosts>
 	</unbound>
 	<vlans></vlans>
 	<qinqs></qinqs>
@@ -1255,14 +1375,10 @@
 		<prv>LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV2Z0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktnd2dnU2tBZ0VBQW9JQkFRQzQ5Y3VxamVaUzhGWG8KYkxSeTBVbXl0cncwQzRJcUJhd0hIOFlhK25Nc1pQcXg5SnV4ZVZtb3o3OExDMnNEV25Daks2UUFOclp5WUNoNwo5MzU0Qnp1OE1rY0lUbitVZGdUa3BJZzVpbzJpL2pyY3hDMGFaTVUwM1VJSVBGcVlNRy9Gd3ZHckJWQVlsMEpUCm9MNndqQWRCUVBBUFVRQytueENKbmJnVlh2R0FLQjhxVGI0R2dUbjFpemtYeFJ0Nk9xUXhGYXB5TUZhZGdEaGoKN21BOTBUWDl2Z3ZKZklWd3oxMEJkcEhHdkRHMitQV05TZlJsdDVWS2pxVUNyRHNXN0ZYdUNId1MzOUZnandsegoyOUxnRm1zcFhpWk1VT25vM25Oek1hWHNITlV6QytDQzdlcjRZRDNvMXVGQzBOaWJIcmR0eXJLczFBUkNiSkhECnA3OGxpTVBOQWdNQkFBRUNnZ0VBQmZhZXoydnR6aVREa0UvWTdZN0Q0b2d6dnpYVHg0a1JSOVdGYko5QWtXRGMKR0ZxN25sZzhSTTRWNmNRL2VnY3pkSDlXdFU4T1NOZkMxbVJmWm4xTk5yOGtQU2RTdzdXZWFNVEpRNW10QVdGVApBb1Vzc3hvbXBaS3dxMVZPMG5OVlZ6bjIwcjNFSEZiY0k1Z2VMZEVGOXR1aUljeEp5dHVVQyt2UzRKV0VFYzZyClVsLzU1bUJlZWhMQWdJS2RGaWRvMTlZMERUS2JLaHFYanRQVUpqZnV1UnlXaFl1ZXhiMVB5M2g2UHVXaTBpbjIKRHBzZTVXZmlsZHRXVjdJMERmT2ppTVhRN21MNnpKVXRGMCtyQkVPR2NPemRlczg4eEVPVnUxcCtiQkJUcERtZQphK0JiVHZsbmFVSmtsVkRtVjltNC9UOVhra095SktNaDBqYWU5U2RoWVFLQmdRRGJKR0NXSEVEbVo5OU5wa25xCkh1RExMMFpMQjN4VUFuQTcwa1J2cnBNdGZ3aGVtZVZUUzBMMkJxS3pZVTZ6YVFIbzhQcUhTOERtc05qVStzYkUKc0s2YnIvanJPa2wzTXpydmFiVGZNUkRlOTFpb2c2RjVLRXp4L2gwQWdQQTJ1ZG1ia2d4bkdLSkdrM0Uxd3FPcworYTFqNEk4VW5YZzhXYzdDRFpvU1BzT2N1UUtCZ1FEWUVhUnVCVnQ3bWg5dWdEK0RLaG9lNGk3Yk1Eb1ZxWUpsCnpUbWh6YUNLQVFqVlJaK2pZZjZXSXFlUGVxVGxNRzMvRi96YjVPeWdrK2QyUUVuUEVOMDZ2TjRNcEVKZWwzYU0KbDgrdVJUQWIxSkx6ZHZDc1RMT3IvWGs3VnpiVTdSd2tERW50bWh6bm44OVdBQzJ5UTRvdXVXb0txWTVmeTk2UwoyWCtLUjBvZHRRS0JnRkNFdlRocWlTNGZYRjBiakcwSmkyOGNuNmRSeU16VldJZWlhcUxlY2hWMVo0M2EzZmdNCjN6Mm1rb0YyYjRSY1FPZG1JNmN5bmw0ay9JYkUzZVBIUjJETTk1ajJnYWZhbXZ6OHlnaDM3c3I5OXdWejJCQzgKVGdsY1pTdWFOS2puQUoyNHUvWGxoenFIVWtGK2tzVXJ1Qm5LbU1mcVZCTllyQytBNyt0a1JGdUJBb0dCQU1hUAo5LzhQdDFHd2dvQW5KYmJoUXgzc21FamdXaEM4TlZSZXREN28zRWJXeW9wTU1IZVNQOGN6VTY4OGN6c1lOWTIvCk9xWE9ERk5KZU9Xb0VPeFV3Q29SbFRJaTVjZE9CQ2tSL2s1VjBPOVNmRFYzc1pkMTZZditKYUlOOVJyYVNBa3MKcmVmSHdCWndPN2I1OVFTa291RnJqWEw4L1JVMkluWHJvUlN2alFJZEFvR0JBSWVFbHVOb0tkSG02RTk5Q3drZApoWjlQbzVPelZlTldtSXNPWXNobFBYeXFlY09RdnUyMEh5Y3VXc0FCU2pBQi9mL0R0SWxHMnZucUw4MWhIWU5mCm9HZUl6OWJhTGQvVU1xM2ZMMlZZQzBpS1VETnduV0FpeUp4aXRVMzRPQlN1Rk9FMmlXYXYzYVdCZUNvS0tZZHEKSGs4YWZ5Q280c2M2MDhscGhLVHFXc2lOCi0tLS0tRU5EIFBSSVZBVEUgS0VZLS0tLS0K</prv>
 	</cert>
 	<revision>
-		<time>1702768315</time>
-		<description><![CDATA[admin@10.0.10.10 (Local Database): Firewall: Rules - enabled a firewall rule.]]></description>
+		<time>1702938826</time>
+		<description><![CDATA[admin@10.0.10.10 (Local Database): Firewall: NAT: Port Forward - saved/edited a port forward rule.]]></description>
 		<username><![CDATA[admin@10.0.10.10 (Local Database)]]></username>
 	</revision>
 	<ppps></ppps>
 </pfsense>
 ```
-
-
-# Règles par interfaces
-
