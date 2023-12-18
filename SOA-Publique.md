@@ -5,8 +5,7 @@
 
 En sachant ceci on peut simplifier les tâches pour le SOA.
 
-On commence alors par mettre notre *nameserver* sur le fichier dans /etc/resolv.conf.
-
+Ce qu'on a fait pour la config c'est d'abord de mettre sur le fichier ```/etc/resolv.conf``` l'IP de l'interface connectée sur le firewall.
 <details>
 <summary>
 Pour resolv.conf
