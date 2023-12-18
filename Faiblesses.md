@@ -30,3 +30,7 @@ Similaire au point précèdent, si une machine du secrétariat ou des médecins 
 
 En utilisant le WPA3 pour notre WIFI guest, on crée un environnement plus sure pour les personnes utilisant ce wifi gratuit.
 Mais le WPA3 n'est pas encore majoritairement adopté et les appareils plus anciens ne sont pas tous compatible ce qui peut limiter l'accès internet à certaine personne.
+
+## 5. Identifiants et mots de passes:
+
+Nous n'avons pas eu le temps de modifier les identifiants et mots de passes de tout les services du système.
