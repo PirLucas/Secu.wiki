@@ -2,6 +2,8 @@
 
 > [!IMPORTANT] 
 > Pour la mise en place du SOA publique on doit savoir que notre *DNS Resolver* se trouve sur le Firewall principal c-à-d: **FW-01**.
+qsd
+> aqsd
 
 En sachant ceci on peut simplifier les tâches pour le SOA.
 
