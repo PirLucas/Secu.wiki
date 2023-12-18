@@ -1,18 +1,12 @@
 ## Considérations importantes
 
-> [!IMPORTANT] 
-> **Pour la mise en place du SOA publique on doit savoir que notre *DNS Resolver* se trouve sur le Firewall principal c-à-d: _FW-01_.**
-
-Ce qu'on a fait pour la config c'est d'abord de mettre sur le fichier ```/etc/resolv.conf``` l'IP de l'interface connectée sur le firewall.
+Ce qu'on a fait pour la configuration c'est d'abord mettre sur le fichier ```/etc/resolv.conf``` l'IP de l'interface connectée sur le firewall.
 
 
 ```bash
 nameserver 10.0.15.254
 ```
-
-
-Le firewall est configuré pour écouter les requêtes à partir de n'importe quelle interface
-
+On est parti sur cette solution car le DNS Resolver se trouve sur le Firewall. Il est configuré pour écouter les requêtes à partir de n'importe quelle interface. C'est-a-dire, son mode de fonctionnement c'est (Si on connecte un pc et oon envoie une requête vers le site web *srv-web-dmz* dans le sous-réseau)
 
 
 
@@ -71,7 +65,7 @@ $TTL 86400
 @	IN	NS soa.meditechbelgica.be.
 
 ; Define the Ip address for the nameserver
-soa	IN	A	10.0.15.100 ; IP of DNS/SOA
+soa	IN	A	10.0.15.100 ; IP of SOA
 
 ; Define A record for the web server
 @	IN	A	10.0.15.2
@@ -145,3 +139,5 @@ zone "meditechbelgica.be" IN {
 };
 ```
 </details>
+
+![image](https://github.com/PirLucas/Secu/assets/92795126/2d488c83-a052-46cf-b7ea-1c9ff822d08c)
