@@ -1,3 +1,8 @@
+resolv.conf
+```bash
+nameserver 10.0.15.254
+```
+
 meditechbelgica.be.zone
 ```
 $TTL 86400
