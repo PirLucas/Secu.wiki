@@ -1,4 +1,4 @@
-# Considérations importantes
+## Considérations importantes
 Pour la mise en place du SOA publique on a dû d'abord établir que notre *DNS Resolver* se trouve sur le Firewall principal c-à-d: **FW-01**.
 
 En sachant ceci on peut simplifier les tâches pour le SOA.
