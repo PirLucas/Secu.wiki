@@ -5,7 +5,7 @@ MySql
 
 ## Chiffrement :
 
-Il est possible de configurer MySql pour qu'il utilise ssh.
+Il est possible de configurer MySql pour qu'il utilise ssl.
 
 Il génère un certificat autosigné avec ces caractéristiques:
 
