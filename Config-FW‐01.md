@@ -1385,3 +1385,20 @@
 ```
 
  # Regles par interfaces
+EM0_WAN:
+![image](https://github.com/PirLucas/Secu/assets/93054207/19067bdc-2037-4248-8d19-0e7893591331)
+![image](https://github.com/PirLucas/Secu/assets/93054207/f64993bd-37ad-4b32-81d1-0512e5c25135)
+EM2_TOFW02:
+![image](https://github.com/PirLucas/Secu/assets/93054207/37563926-c213-4c9d-a6d3-c40507fdd2b9)
+EM3_TOFW03:
+
+(Aucunes->default deny any)
+
+EM4_TOEXTRA:
+![image](https://github.com/PirLucas/Secu/assets/93054207/7f8d7f39-7c5f-4b7b-a0cd-3c2a9e0f3c32)
+
+
+EM5_TOWIFIGUEST
+![image](https://github.com/PirLucas/Secu/assets/93054207/eab743e0-4a09-4eca-b476-b61efbaa1357)
+
+
