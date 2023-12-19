@@ -1,3 +1,5 @@
+# Config
+
 ```xml
 <?xml version="1.0"?>
 <pfsense>
@@ -1238,3 +1240,25 @@
 	</dhcrelay>
 </pfsense>
 ```
+
+# Regles par interfaces
+WAN (em0):
+![image](https://github.com/PirLucas/Secu/assets/93054207/a327d664-2792-409e-87e9-a644f186f376)
+
+EM3_TOSERVERS:
+![image](https://github.com/PirLucas/Secu/assets/93054207/aa3803dd-d67c-456c-9167-7d46dd16e729)
+
+ACCEUIL (VLan20):
+![image](https://github.com/PirLucas/Secu/assets/93054207/b160f802-2c22-4bf0-b656-4b9d1958fead)
+
+MEDECINS (Vlan 30):
+![image](https://github.com/PirLucas/Secu/assets/93054207/133be2b8-a1c3-42e4-8dab-ca9108aef8ca)
+
+EM4_VLAN_MEDECINS_ACCEUIL (interface physique)
+
+aucune->default deny any
+
+OPENVPN:
+![image](https://github.com/PirLucas/Secu/assets/93054207/4648d736-4d4d-4091-b849-c16e43fdf712)
+
+
