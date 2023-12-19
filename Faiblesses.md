@@ -38,3 +38,6 @@ Nous n'avons pas eu le temps de modifier les identifiants et mots de passes de t
 ## 6. SFTP et le port 22
 
 Nous avons réalisé trop tard que l'ouverture du port 22, requise pour les serveurs SFTP, constitue un risque important, car cela facilite la prise de contrôle du serveur. Les serveurs SFTP devraient donc idéalement être isolés des autres serveurs des réseaux qu'ils fréquentent
+
+## 7. Telnet 
+Il est possible d'utiliser Telnet sur n'importe quelle machine du réseau de l'entreprise.
