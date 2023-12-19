@@ -14,3 +14,5 @@
 7. Acquérir un nom de domaine spécifique, tel que ".be", et d'utiliser un sous-domaine de ce domaine nouvellement acquis pour l'intranet. Par exemple, plutôt que d'utiliser le domaine "meditechbelgica.lab", opter pour un sous-domaine tel que "intranet.meditechbelgica.be"
 
 8. Empêcher l'utilisation de Telnet sur les machines (*enlever Telnet*), favoriser l'accès via SSH par l'IT.
+
+9. Création d'un VLAN IT dans le but de pouvoir configurer les switchs et firewalls autrement quand se branchant directement.
