@@ -10,3 +10,5 @@
 5.  L'implémentation de stratégies de groupe (GPO) et de politiques de sécurité spécifiques est nécessaire pour élever le niveau de sécurité des informations sensibles. En particulier, il est recommandé de mettre en place des directives contraignantes pour les utilisateurs, tels que les secrétaires et les médecins, en les obligeant à adopter des mots de passe robustes et à les actualiser régulièrement.
 
 6. La mise en œuvre de filtres DNS stricts est une étape cruciale. Accepter uniquement les réponses DNS correctement signées avec DNSSEC renforce l'intégrité du processus de résolution des noms de domaine, minimisant ainsi le risque d'attaques de détournement de trafic DNS.
+
+7. Acquérir un nom de domaine spécifique, tel que ".be", et d'utiliser un sous-domaine de ce domaine nouvellement acquis pour l'intranet. Par exemple, plutôt que d'utiliser le domaine "meditechbelgica.lab", opter pour un sous-domaine tel que "intranet.meditechbelgica.be"
