@@ -43,7 +43,7 @@ sftp sftpuser@<Linux_machine_IP>
 
 <details>
 <summary>
-Authentification par clé publique:
+Authentification par clé publique: **(Supplémentaire)**
 </summary>
 
 Génération des clés SSH:
