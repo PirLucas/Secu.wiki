@@ -12,3 +12,5 @@
 6. La mise en œuvre de filtres DNS stricts est une étape cruciale. Accepter uniquement les réponses DNS correctement signées avec DNSSEC renforce l'intégrité du processus de résolution des noms de domaine, minimisant ainsi le risque d'attaques de détournement de trafic DNS.
 
 7. Acquérir un nom de domaine spécifique, tel que ".be", et d'utiliser un sous-domaine de ce domaine nouvellement acquis pour l'intranet. Par exemple, plutôt que d'utiliser le domaine "meditechbelgica.lab", opter pour un sous-domaine tel que "intranet.meditechbelgica.be"
+
+8. Empêcher l'utilisation de Telnet sur les machines (*enlever Telnet*), favoriser l'accès via SSH.
