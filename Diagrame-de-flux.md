@@ -66,6 +66,12 @@ https://github.com/PirLucas/Secu/assets/93054207/788f9a68-9dc6-4715-95a6-a1cd134
 <img src="https://github.com/PirLucas/Secu/assets/93054207/3ccc2192-65dd-4e8a-998e-d6f18db01033">
 </details>
 
+<details>
+<summary> WIFI </summary>
+<img src="https://github.com/PirLucas/Secu/assets/93054207/36f42c29-d15d-4659-a225-02e64f8f5265">
+</details>
+
+
 
 ## Flux bloqués :
 
